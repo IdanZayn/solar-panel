@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="keyword" content="" />
+    <meta name="author" content="flexilecode" />
+    <meta http-equiv="refresh" content="300" />
+    <title>Solar Panel | Dashboard</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/icon.ico" />
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/daterangepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/others.min.css" />
+    <script src="assets/js/protect.js"></script>
+</head>
+<body>
+    <main class="nxl-container">
+        <aside class="solar-sidebar">
+            <div class="sidebar-logo">
+                <a href="/">
+                    <img src="assets/images/cmwi.png" alt="CMWI">
+                </a>
+            </div>
+            <nav class="sidebar-menu">
+
+                <a href="/admin.html" class="sidebar-item" data-page="admin">
+                    <i class="fa fa-dashboard"></i>
+                    <span>Present Data</span>
+                </a>
+
+                <a href="/daily.html" class="sidebar-item" data-page="daily">
+                    <i class="fa fa-chart-line"></i>
+                    <span>Trend Harian</span>
+                </a>
+
+                <a href="/monthly.html" class="sidebar-item" data-page="monthly">
+                    <i class="fa fa-chart-line"></i>
+                    <span>Trend Bulanan</span>
+                </a>
+
+                <a href="/yearly.html" class="sidebar-item" data-page="yearly">
+                    <i class="fa fa-chart-line"></i>
+                    <span>Trend Tahunan</span>
+                </a>
+
+                <a href="/table.html" class="sidebar-item" data-page="table">
+                    <i class="fa fa-table"></i>
+                    <span>Download Data</span>
+                </a>
+
+            </nav>
+            <div class="sidebar-bottom">
+
+                <a href="/login.html" class="sidebar-item logout">
+                    <i class="fa fa-sign-out"></i>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+        </aside>
+        <div id="contentSlider">
+            
+            <div class="nxl-content page-harian">
+
+                <div class="main-content">
+
+                    <div class="row mt-4">
+
+                        <div class="col-xxl-12 col-md-12">
+
+                            <div class="stretch stretch-full">
+
+                                <div class="card-body custom-card-action p-0">
+
+                                    <div class="card">
+
+                                        <div class="card-header">
+                                            <h5>TREND DAYA TAHUNAN</h5>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6 d-flex align-items-end">
+                                                    <button
+                                                        class="btn btn-success me-2"
+                                                        onclick="downloadExcel()">
+                                                        <i class="fa fa-file-excel"></i>
+                                                        &nbsp; Excel
+                                                    </button>
+                                                    <button
+                                                        class="btn btn-primary"
+                                                        onclick="downloadCSV()">
+                                                        <i class="fa fa-file-csv"></i>
+                                                        &nbsp; CSV
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <div class="mb-2"><small class="text-muted">Menampilkan 5 tahun terakhir (termasuk tahun berjalan). Tombol Excel/CSV mengunduh persis data 5 tahun yang ada di grafik ini.</small></div>
+
+                                            <div id="ratio-tahunan"></div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium text-uppercase mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>
+                    document.write(new Date().getFullYear());
+                </script>
+            </p>
+            <p><span>PT. Sarana Heksa Automasi Fokusindo</span></p>
+
+        </footer>
+    </main>
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="assets/vendors/js/daterangepicker.min.js"></script>
+    <script src="assets/vendors/js/apexcharts.min.js"></script>
+    <script src="assets/vendors/js/circle-progress.min.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/theme-customizer-init.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        function formatNumber(value, digit = 2){
+            value = Number(value);
+            if(isNaN(value)) value = 0;
+            return value.toLocaleString("id-ID",{
+                minimumFractionDigits:0,
+                maximumFractionDigits:digit
+            });
+        }
+        
+        function safeArray(arr){
+            if(!Array.isArray(arr)) return [];
+            return arr.map(v=>{
+                const n = parseInt(v);
+                return Number.isFinite(n)
+                    ? n
+                    : null;
+            });
+        }
+
+        function byId(id){
+            return document.getElementById(id);
+        }
+
+        function tahunBerjalan(){
+            return new Date().getFullYear();
+        }
+
+        // [tahunBerjalan-4, ..., tahunBerjalan] - selalu 5 tahun, tahun berjalan di akhir
+        function jendelaTahun(){
+            const skr = tahunBerjalan();
+            const tahun = [];
+            for(let i = 4; i >= 0; i--){
+                tahun.push(skr - i);
+            }
+            return tahun;
+        }
+
+        // chart3 dari server berisi SEMUA tahun yang tercatat (bisa lebih dari 5, atau kurang).
+        // Di halaman ini disusun ulang jadi jendela tetap 5 tahun terakhir; tahun yang belum
+        // ada datanya diisi 0, bukan dihilangkan, supaya bentuk grafik selalu konsisten.
+        function jendelakanChart3(c3){
+            const tahunList = jendelaTahun();
+            const idx = {};
+            (c3 && c3.timestamp || []).forEach(function(th, i){
+                idx[th] = i;
+            });
+            function ambil(arr){
+                return tahunList.map(function(th){
+                    const i = idx[String(th)];
+                    return (i === undefined || !Array.isArray(arr)) ? 0 : (arr[i] || 0);
+                });
+            }
+            return {
+                timestamp: tahunList.map(String),
+                p_v: ambil(c3 && c3.p_v),
+                grid: ambil(c3 && c3.grid),
+                load: ambil(c3 && c3.load),
+                export_today: ambil(c3 && c3.export_today)
+            };
+        }
+
+        // Dipanggil lewat onclick pada tombol Excel/CSV di HTML. BUKAN memakai export.js
+        // (yang mengunduh data mentah data_power_realtime satu tahun penuh), melainkan route
+        // khusus yang menghitung ulang jumlah per tahun dari database - persis jendela 5 tahun
+        // yang ditampilkan grafik ini, bukan data mentah dalam satu tahun.
+        function downloadExcel(){
+            window.location.href = "/api/yearly/export/excel";
+        }
+
+        function downloadCSV(){
+            window.location.href = "/api/yearly/export/csv";
+        }
+        function updateChart(chart,categories,series){
+            if(!chart) return;
+            chart.updateOptions({
+                xaxis:{
+                    categories: Array.isArray(categories)
+                        ? categories
+                        : []
+                }
+            });
+            chart.updateSeries(series);
+        }
+        function updateCharts3(c){
+            updateChart(
+                chart3,
+                c.timestamp,
+                [
+                    {
+                        name:"PV",
+                        data:safeArray(c.p_v)
+                    },
+                    {
+                        name:"Load",
+                        data:safeArray(c.load)
+                    },
+                    {
+                        name:"Grid",
+                        data:safeArray(c.grid)
+                    },
+                    {
+                        name:"Export",
+                        data:safeArray(c.export_today)
+                    }
+                ]
+            );
+        }
+        
+        socket.on("connect",()=>{
+            console.log("Socket Connected");
+        });
+        socket.on("solar-data",(data)=>{
+            console.log("Received solar-data:", data);
+            updateCharts3(jendelakanChart3(data.chart3));
+        });
+
+        const options = {
+            chart:{
+                height:440,
+                type:"bar",
+                toolbar:{
+                    show:false
+                }
+            },
+            stroke:{
+                curve:"smooth",
+                width:3
+            },
+            dataLabels:{
+                enabled:false
+            },
+            series:[
+                {
+                    name:"PV",
+                    data:[]
+                },
+                {
+                    name:"Load",
+                    data:[]
+                },
+                {
+                    name:"Grid",
+                    data:[]
+                },
+                {
+                    name:"Export",
+                    data:[]
+                }
+            ],
+            xaxis:{
+                categories:[]
+            },
+            yaxis:[
+                {
+                    title:{
+                        text:"Power (kW)"
+                    }
+                }
+            ]
+        };
+
+        document.addEventListener("DOMContentLoaded",()=>{
+            [
+                ["#ratio-tahunan",options,"chart3"]
+            ].forEach(item=>{
+                window[item[2]] = new ApexCharts(
+                    document.querySelector(item[0]),
+                    item[1]
+                );
+                window[item[2]].render();
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const currentPath = window.location.pathname;
+            let currentPage = "index";
+            if (
+                currentPath.includes("admin.html")
+            ) {
+                currentPage = "admin";
+            }
+            else if (
+                currentPath.includes("daily.html")
+            ) {
+                currentPage = "daily";
+            }
+
+            else if (
+                currentPath.includes("monthly.html")
+            ) {
+                currentPage = "monthly";
+            }
+
+            else if (
+                currentPath.includes("yearly.html")
+            ) {
+                currentPage = "yearly";
+            }
+
+            else if (
+                currentPath.includes("table.html")
+            ) {
+                currentPage = "table";
+            }
+
+            else {
+                currentPage = "index";
+            }
+            document
+                .querySelectorAll(".sidebar-item[data-page]")
+                .forEach(function (item) {
+                    item.classList.remove("active");
+                    if (item.dataset.page === currentPage) {
+                        item.classList.add("active");
+                    }
+
+                });
+
+        });
+    </script>
+</body>
+
+</html>

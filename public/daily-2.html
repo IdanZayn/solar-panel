@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="keyword" content="" />
+    <meta name="author" content="flexilecode" />
+    <meta http-equiv="refresh" content="300" /> 
+    <title>Solar Panel | Dashboard</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/icon.ico" />
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/daterangepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/others.min.css" />
+    <script src="assets/js/protect.js"></script>
+</head>
+<body>
+    <main class="nxl-container">
+        <aside class="solar-sidebar">
+            <div class="sidebar-logo">
+                <a href="/">
+                    <img src="assets/images/cmwi.png" alt="CMWI">
+                </a>
+            </div>
+            <nav class="sidebar-menu">
+
+                <a href="/admin.html" class="sidebar-item" data-page="admin">
+                    <i class="fa fa-dashboard"></i>
+                    <span>Present Data</span>
+                </a>
+
+                <a href="/daily.html" class="sidebar-item" data-page="daily">
+                    <i class="fa fa-chart-line"></i>
+                    <span>Trend Harian</span>
+                </a>
+
+                <a href="/monthly.html" class="sidebar-item" data-page="monthly">
+                    <i class="fa fa-chart-line"></i>
+                    <span>Trend Bulanan</span>
+                </a>
+
+                <a href="/yearly.html" class="sidebar-item" data-page="yearly">
+                    <i class="fa fa-chart-line"></i>
+                    <span>Trend Tahunan</span>
+                </a>
+
+                <a href="/table.html" class="sidebar-item" data-page="table">
+                    <i class="fa fa-table"></i>
+                    <span>Download Data</span>
+                </a>
+
+            </nav>
+            <div class="sidebar-bottom">
+
+                <a href="/login.html" class="sidebar-item logout">
+                    <i class="fa fa-sign-out"></i>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+        </aside>
+        <div id="contentSlider">
+            <div class="nxl-content page-harian">
+                <div class="main-content">
+                    <div class="row mt-4">
+                       <div class="col-xxl-12 col-md-12">
+                            <div class="stretch stretch-full">
+                                <div class="card-body custom-card-action p-0">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                                <h5 class="mb-0">
+                                                    TREND DAYA
+                                                </h5>
+                                                <div class="d-flex align-items-end flex-wrap gap-2">
+                                                    <div>
+                                                        <label for="filterMulai" class="form-label fs-11 text-muted mb-1">Dari tanggal & jam</label>
+                                                        <input
+                                                            type="datetime-local"
+                                                            id="filterMulai"
+                                                            class="form-control form-control-sm"
+                                                        >
+                                                    </div>
+                                                    <div>
+                                                        <label for="filterAkhir" class="form-label fs-11 text-muted mb-1">Sampai tanggal & jam</label>
+                                                        <input
+                                                            type="datetime-local"
+                                                            id="filterAkhir"
+                                                            class="form-control form-control-sm"
+                                                        >
+                                                    </div>
+                                                    <div>
+                                                        <button
+                                                            type="button"
+                                                            id="downloadExcel"
+                                                            class="btn btn-success btn-sm"
+                                                        >
+                                                            <i class="fa fa-download"></i>
+                                                            <!-- DOWNLOAD DATA -->
+                                                        </button>
+                                                    </div>
+                                                    <div>
+                                                        <button
+                                                            type="button"
+                                                            id="btnResetChart"
+                                                            class="btn btn-secondary btn-sm"
+                                                        >
+                                                            <i class="fa fa-refresh"></i>
+                                                            Realtime
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-2"><small id="infoFilter" class="text-muted"></small></div>
+                                            <div id="ratio-harian" style="width:100%;height:440px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium text-uppercase mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>
+                    document.write(new Date().getFullYear());
+                </script>
+            </p>
+            <p><span>PT. Sarana Heksa Automasi Fokusindo</span></p>
+
+        </footer>
+    </main>
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="assets/vendors/js/daterangepicker.min.js"></script>
+    <!-- Apache ECharts. Untuk jaringan tanpa internet: unduh echarts.min.js ke assets/vendors/js/
+         lalu ganti src di bawah menjadi "assets/vendors/js/echarts.min.js" -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+    <!-- apexcharts.min.js tidak lagi dipakai halaman ini; hapus baris ini jika tidak ada error di console -->
+    <script src="assets/vendors/js/apexcharts.min.js"></script>
+    <script src="assets/vendors/js/circle-progress.min.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/theme-customizer-init.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        function formatNumber(value, digit = 2){
+            value = Number(value);
+            if(isNaN(value)){
+                value = 0;
+            }
+            return value.toLocaleString("id-ID",{
+                minimumFractionDigits: 0,
+                maximumFractionDigits: digit
+            });
+        }
+        function safeArray(arr){
+            if(!Array.isArray(arr)){
+                return [];
+            }
+            return arr.map(v => {
+                const n = Number(v);
+                return Number.isFinite(n)
+                    ? n
+                    : null;
+            });
+        }
+
+        /*
+         * Grafik memakai Apache ECharts.
+         * Tampilan realtime/default: sumbu x waktu (milidetik, waktu dinding server) dengan
+         * rentang tetap 07:00 - 18:59, sehingga label jatuh di jam bulat: 07.00, 08.00, ... 18.00
+         * dan ujung 18.59. Semua titik data tetap digambar.
+         * Saat filter rentang tanggal & jam dipakai, sumbu x mengikuti rentang itu apa adanya
+         * (bisa lebih dari satu hari), dan label ikut menampilkan tanggal.
+         */
+        // MULAI_MS/AKHIR_MS harus sama dengan CHART_START / CHART_END di socket.js dan export.js
+        const DAY_MS = 86400000;
+        const JAM_MS = 3600000;
+        const MULAI_MS = 7 * JAM_MS;               // 07:00
+        const AKHIR_MS = (18 * 60 + 59) * 60000;   // 18:59
+        // true bila rentang yang sedang ditampilkan melewati lebih dari satu hari kalender
+        let sumbuMultiHari = false;
+
+        // axis: 0 = sumbu kiri (Power W), 1 = sumbu kanan (Irradiance)
+        const SERIES = [
+            { id: "pv",   name: "PV",         key: "p_v",                  color: "#008FFB", axis: 0 },
+            { id: "load", name: "Load",       key: "load",                 color: "#FEB019", axis: 0 },
+            { id: "grid", name: "Grid",       key: "grid",                 color: "#FF4560", axis: 0 },
+            { id: "exp",  name: "Export",     key: "export_today",         color: "#775DD0", axis: 0 }
+        ];
+
+        function pad2(n){
+            return String(n).padStart(2, "0");
+        }
+
+        // ms -> "08.00" (atau "08.00.15" bila detik = true).
+        // Dibaca sebagai UTC karena server mengirim waktu dinding.
+        function formatWaktu(ms, detik){
+            const d = new Date(ms);
+            return pad2(d.getUTCHours()) + "." +
+                pad2(d.getUTCMinutes()) +
+                (detik ? "." + pad2(d.getUTCSeconds()) : "");
+        }
+
+        // ms -> "20/09 08.00" (atau dengan detik). Dipakai saat rentang lebih dari satu hari.
+        function formatTanggalJam(ms, detik){
+            const d = new Date(ms);
+            return pad2(d.getUTCDate()) + "/" + pad2(d.getUTCMonth() + 1) + " " +
+                formatWaktu(ms, detik);
+        }
+
+        // Label sumbu x & tooltip: pakai tanggal+jam bila rentang lebih dari satu hari,
+        // cukup jam saja bila masih dalam satu hari (sesuai sumbuMultiHari terkini)
+        function formatSumbuX(ms, detik){
+            return sumbuMultiHari ? formatTanggalJam(ms, detik) : formatWaktu(ms, detik);
+        }
+
+        function formatAngka(value){
+            return Number(value).toLocaleString("id-ID", {
+                maximumFractionDigits: 0
+            });
+        }
+
+        // "07.05.30" / "07:05:30" / "07:05" menjadi milidetik sejak tengah malam
+        // (hanya cadangan bila server belum mengirim c.ts)
+        function parseWaktu(str){
+            const m = String(str).match(/(\d{1,2})\D(\d{2})(?:\D(\d{2}))?/);
+            if(!m){
+                return null;
+            }
+            return (
+                (+m[1]) * 3600 +
+                (+m[2]) * 60 +
+                (+(m[3] || 0))
+            ) * 1000;
+        }
+
+        function getTs(c){
+            if(Array.isArray(c.ts)){
+                return c.ts;
+            }
+            return (
+                Array.isArray(c.timestamp)
+                    ? c.timestamp
+                    : []
+            ).map(parseWaktu);
+        }
+
+        function toPoints(ts, arr){
+            const values = safeArray(arr);
+            const points = [];
+            for(let i = 0; i < ts.length; i++){
+                if(ts[i] === null || ts[i] === undefined){
+                    continue;
+                }
+                points.push([
+                    ts[i],
+                    i < values.length ? values[i] : null
+                ]);
+            }
+            return points;
+        }
+
+        // input datetime-local "2026-09-20T10:00" -> milidetik wall-clock (format yang sama
+        // dipakai field ts dari server), atau undefined bila kosong/tidak valid
+        function dtKeMs(str){
+            const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(str || "");
+            return m
+                ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], 0)
+                : undefined;
+        }
+
+        // Interval label mengikuti lebar rentang agar jumlah label tetap wajar (maks sekitar 12)
+        function pilihInterval(rentang){
+            const jam = rentang / JAM_MS;
+            if(jam <= 1){
+                return 10 * 60000;
+            }
+            if(jam <= 3){
+                return 15 * 60000;
+            }
+            if(jam <= 6){
+                return 30 * 60000;
+            }
+            return JAM_MS;
+        }
+
+        // min/max: batas sumbu x dalam milidetik wall-clock (bisa lintas hari)
+        function jendelaX(min, max){
+            sumbuMultiHari = Math.floor(min / DAY_MS) !== Math.floor(max / DAY_MS);
+            return {
+                min: min,
+                max: max,
+                interval: pilihInterval(max - min)
+            };
+        }
+
+        // Jendela tampilan realtime/default: 07:00 - 18:59 pada satu hari (hari = 00:00 hari itu)
+        function jendelaRealtime(hari){
+            return jendelaX(hari + MULAI_MS, hari + AKHIR_MS);
+        }
+
+        function hariIni(){
+            const n = new Date();
+            return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+        }
+
+        function buatOption(){
+            const w = jendelaRealtime(hariIni());
+            return {
+                animation: false,
+                color: SERIES.map(s => s.color),
+                grid: {
+                    left: 70,
+                    right: 70,
+                    top: 30,
+                    bottom: 70
+                },
+                legend: {
+                    bottom: 5,
+                    icon: "circle",
+                    itemWidth: 10,
+                    itemHeight: 10,
+                    data: SERIES.map(s => s.name)
+                },
+                tooltip: {
+                    trigger: "axis",
+                    axisPointer: {
+                        type: "line"
+                    },
+                    formatter: function(params){
+                        if(!params || !params.length){
+                            return "";
+                        }
+                        let html = "<div style='margin-bottom:4px'>" +
+                            formatSumbuX(params[0].value[0], true) +
+                            "</div>";
+                        params.forEach(function(p){
+                            const v = p.value[1];
+                            html += p.marker + p.seriesName + ": <b>" +
+                                (v === null || v === undefined ? "-" : formatNumber(v, 2)) +
+                                "</b><br>";
+                        });
+                        return html;
+                    }
+                },
+                xAxis: {
+                    type: "value",
+                    min: w.min,
+                    max: w.max,
+                    interval: w.interval,
+                    axisLabel: {
+                        margin: 12,
+                        showMinLabel: true,
+                        showMaxLabel: true,
+                        hideOverlap: true,
+                        formatter: function(value){
+                            return formatSumbuX(value);
+                        }
+                    },
+                    axisTick: {
+                        show: true
+                    },
+                    splitLine: {
+                        show: false
+                    }
+                },
+                yAxis: [
+                    {
+                        type: "value",
+                        position: "left",
+                        name: "Power (kW)",
+                        nameLocation: "middle",
+                        nameGap: 52,
+                        axisLabel: {
+                            formatter: formatAngka
+                        }
+                    }
+                ],
+                series: SERIES.map(function(s){
+                    return {
+                        id: s.id,
+                        name: s.name,
+                        type: "line",
+                        yAxisIndex: s.axis,
+                        smooth: true,
+                        showSymbol: false,
+                        connectNulls: false,
+                        lineStyle: {
+                            width: 2.5
+                        },
+                        areaStyle: {
+                            opacity: 0.18
+                        },
+                        data: []
+                    };
+                })
+            };
+        }
+
+        // filter (opsional) = {start, end} dari server, masing-masing "YYYY-MM-DDTHH:MM".
+        // Tanpa filter = tampilan realtime, jendela 07.00 - 18.59 hari data yang masuk.
+        function updateCharts1(c, filter){
+            if(!c){
+                return;
+            }
+            if(!window.chart1){
+                // data datang sebelum chart siap: simpan, dipakai setelah inisialisasi
+                window.pendingChart1 = c;
+                return;
+            }
+            const f = filter || {};
+            const ts = getTs(c);
+            const update = {
+                series: SERIES.map(s => ({
+                    id: s.id,
+                    data: toPoints(ts, c[s.key])
+                }))
+            };
+
+            const mn = dtKeMs(f.start);
+            const mx = dtKeMs(f.end);
+            if(mn !== undefined && mx !== undefined){
+                // Filter aktif: sumbu x mengikuti rentang yang dipilih persis, bisa lintas hari
+                update.xAxis = jendelaX(mn, mx);
+            } else {
+                const pertama = ts.find(t => t !== null && t !== undefined);
+                const hari = pertama !== undefined
+                    ? Math.floor(pertama / DAY_MS) * DAY_MS
+                    : hariIni();
+                update.xAxis = jendelaRealtime(hari);
+            }
+            window.chart1.setOption(update);
+        }
+
+        socket.on("solar-data", function(data){
+            if(!window.chartDateFiltered){
+                updateCharts1(
+                    data.chart1
+                );
+            }
+        });
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function(){
+                window.chartDateFiltered = false;
+                const el = document.getElementById("ratio-harian");
+                if(typeof echarts === "undefined"){
+                    el.textContent = "Library grafik (ECharts) gagal dimuat. Periksa koneksi internet atau path file echarts.min.js.";
+                    return;
+                }
+                window.chart1 = echarts.init(el);
+                window.chart1.setOption(buatOption());
+                window.addEventListener("resize", function(){
+                    window.chart1.resize();
+                });
+                if(typeof ResizeObserver !== "undefined"){
+                    new ResizeObserver(function(){
+                        window.chart1.resize();
+                    }).observe(el);
+                }
+                if(window.pendingChart1){
+                    updateCharts1(window.pendingChart1);
+                    window.pendingChart1 = null;
+                }
+            }
+        );
+
+        function byId(id){
+            return document.getElementById(id);
+        }
+
+        function bacaFilter(){
+            return {
+                start: byId("filterMulai").value || "",
+                end: byId("filterAkhir").value || ""
+            };
+        }
+
+        // Filter berupa rentang tanggal & jam (dari - sampai). Keduanya harus diisi bersamaan;
+        // keduanya kosong = kembali ke realtime.
+        function terapkanFilter(){
+            const f = bacaFilter();
+            if(!f.start && !f.end){
+                window.chartDateFiltered = false;
+                byId("infoFilter").textContent = "";
+                socket.emit(
+                    "chart-reset"
+                );
+                return;
+            }
+            if(!f.start || !f.end){
+                alert("Isi tanggal & jam awal maupun akhir, atau kosongkan keduanya untuk kembali ke realtime.");
+                return;
+            }
+            if(f.start >= f.end){
+                alert("Tanggal & jam awal harus lebih awal dari tanggal & jam akhir");
+                return;
+            }
+            console.log(
+                "Filter:",
+                f
+            );
+            window.chartDateFiltered = true;
+            socket.emit(
+                "chart-filter",
+                f
+            );
+        }
+        ["filterMulai", "filterAkhir"].forEach(function(id){
+            byId(id).addEventListener("change", terapkanFilter);
+        });
+
+        // "2026-09-20T10:00" -> "20/09 10.00", untuk teks info di atas grafik
+        function labelTanggalJam(dt){
+            const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(dt || "");
+            return m ? (m[3] + "/" + m[2] + " " + m[4] + "." + m[5]) : "";
+        }
+
+        socket.on(
+            "chart-filter-result",
+            function(result){
+                console.log(
+                    "Chart filter result:",
+                    result
+                );
+                if(!result.success){
+                    alert(
+                        result.message ||
+                        "Data tidak ditemukan"
+                    );
+                    return;
+                }
+                updateCharts1(
+                    result.chart1,
+                    result.filter || {}
+                );
+                const f = result.filter || {};
+                byId("infoFilter").textContent = result.count > 0
+                    ? "Menampilkan " + result.count + " data, " +
+                        labelTanggalJam(f.start) + " s.d. " + labelTanggalJam(f.end)
+                    : "Tidak ada data pada rentang tanggal & jam yang dipilih.";
+            }
+        );
+        byId("btnResetChart").addEventListener(
+            "click",
+            function(){
+                window.chartDateFiltered = false;
+                byId("filterMulai").value = "";
+                byId("filterAkhir").value = "";
+                byId("infoFilter").textContent = "";
+                socket.emit(
+                    "chart-reset"
+                );
+            }
+        );
+        socket.on(
+            "chart-reset-result",
+            function(result){
+                if(result && result.chart1){
+                    updateCharts1(
+                        result.chart1
+                    );
+                }
+            }
+        );
+
+        // Parameter unduhan mengikuti filter yang terisi: ?start=YYYY-MM-DDTHH:MM&end=YYYY-MM-DDTHH:MM
+        // Kosong (tanpa filter) = server memakai rentang default 07:00 - 18:59 hari ini.
+        function getDownloadQuery(){
+            const f = bacaFilter();
+            if(!f.start || !f.end){
+                return "";
+            }
+            return "?start=" + encodeURIComponent(f.start) +
+                "&end=" + encodeURIComponent(f.end);
+        }
+        byId("downloadExcel").addEventListener("click", function(e) {
+            e.preventDefault();
+            window.location.href = "/export/excel" + getDownloadQuery();
+        });
+
+        // Tombol #downloadCsv tidak ada di halaman ini, jadi dicek dulu agar tidak
+        // memunculkan TypeError (getElementById mengembalikan null).
+        const btnCsv = byId("downloadCsv");
+        if(btnCsv){
+            btnCsv.addEventListener("click", function(e) {
+                e.preventDefault();
+                window.location.href = "/export/csv" + getDownloadQuery();
+            });
+        }
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const currentPath = window.location.pathname;
+            let currentPage = "index";
+            if (
+                currentPath.includes("admin.html")
+            ) {
+                currentPage = "admin";
+            }
+            else if (
+                currentPath.includes("daily.html")
+            ) {
+                currentPage = "daily";
+            }
+
+            else if (
+                currentPath.includes("monthly.html")
+            ) {
+                currentPage = "monthly";
+            }
+
+            else if (
+                currentPath.includes("yearly.html")
+            ) {
+                currentPage = "yearly";
+            }
+
+            else if (
+                currentPath.includes("table.html")
+            ) {
+                currentPage = "table";
+            }
+
+            else {
+                currentPage = "index";
+            }
+            document
+                .querySelectorAll(".sidebar-item[data-page]")
+                .forEach(function (item) {
+                    item.classList.remove("active");
+                    if (item.dataset.page === currentPage) {
+                        item.classList.add("active");
+                    }
+
+                });
+
+        });
+    </script>
+</body>
+
+</html>

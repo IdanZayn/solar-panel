@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="keyword" content="" />
+    <meta name="author" content="flexilecode" />
+    <meta http-equiv="refresh" content="300" />
+    <title>Solar Panel | Dashboard</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/icon.ico" />
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/daterangepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/others.min.css" />
+    <script src="assets/js/protect.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.2.2/css/dataTables.bootstrap5.css" rel="stylesheet">
+</head>
+<body>
+    <main class="nxl-container">
+        <!-- Main content -->
+        <div class="nxl-content">
+                <aside class="solar-sidebar">
+                <div class="sidebar-logo">
+                    <a href="/">
+                        <img src="assets/images/cmwi.png" alt="CMWI">
+                    </a>
+                </div>
+                <nav class="sidebar-menu">
+
+                    <a href="/admin.html" class="sidebar-item" data-page="admin">
+                        <i class="fa fa-dashboard"></i>
+                        <span>Present Data</span>
+                    </a>
+
+                    <a href="/daily.html" class="sidebar-item" data-page="daily">
+                        <i class="fa fa-chart-line"></i>
+                        <span>Trend Harian</span>
+                    </a>
+
+                    <a href="/monthly.html" class="sidebar-item" data-page="monthly">
+                        <i class="fa fa-chart-line"></i>
+                        <span>Trend Bulanan</span>
+                    </a>
+
+                    <a href="/yearly.html" class="sidebar-item" data-page="yearly">
+                        <i class="fa fa-chart-line"></i>
+                        <span>Trend Tahunan</span>
+                    </a>
+
+                    <a href="/table.html" class="sidebar-item" data-page="table">
+                        <i class="fa fa-table"></i>
+                        <span>Download Data</span>
+                    </a>
+
+                </nav>
+                <div class="sidebar-bottom">
+
+                    <a href="/login.html" class="sidebar-item logout">
+                        <i class="fa fa-sign-out"></i>
+                        <span>Logout</span>
+                    </a>
+
+                </div>
+            </aside>
+            <div class="main-content"> 
+                <div class="row mt-4">
+                    <div class="col-xxl-12 col-md-12">
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label>Tabel</label>
+                                <select id="tableName" class="form-control">
+                                    <option value="data_daily_recap">Recap Semua Data</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label>Start Date</label>
+                                <input
+                                    type="date"
+                                    id="startDate"
+                                    class="form-control">
+                            </div>
+                            <div class="col-md-3">
+                                <label>End Date</label>
+                                <input
+                                    type="date"
+                                    id="endDate"
+                                    class="form-control">
+                            </div>
+                            <div class="col-md-3 d-flex align-items-end">
+                                <button
+                                    class="btn btn-success me-2"
+                                    onclick="downloadExcel()">
+                                    <i class="fa fa-file-excel"></i>
+                                    &nbsp; Excel
+                                </button>
+                                <button
+                                    class="btn btn-primary"
+                                    onclick="downloadCSV()">
+                                    <i class="fa fa-file-csv"></i>
+                                    &nbsp; CSV
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card shadow">
+                                    <div class="card-body">
+
+                                        <table id="tblData" class="table table-striped table-bordered">
+
+                                            <thead>
+
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th>Date Time</th>
+                                                    <th>total_co2</th>
+                                                    <th>total_tree_saved</th>
+                                                    <th>total_coal_saved</th>
+                                                </tr>
+
+                                            </thead>
+
+                                            <tbody></tbody>
+
+                                        </table>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>  
+                
+            </div>
+        </div>
+        <!-- [ Footer ] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium text-uppercase mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>
+                    document.write(new Date().getFullYear());
+                </script>
+            </p>
+            <p><span>PT. Sarana Heksa Automasi Fokusindo</span></p>
+            <div class="d-flex align-items-center gap-4">
+            </div>
+        </footer>
+    </main>
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="assets/vendors/js/daterangepicker.min.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/theme-customizer-init.min.js"></script>
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.bootstrap5.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        function download(type){
+            const start = document.getElementById("startDate").value;
+            const end = document.getElementById("endDate").value;
+            if(start && end && start > end){
+                alert("Tanggal awal harus lebih awal dari tanggal akhir");
+                return;
+            }
+            let url = `/api/table/export/${type}`;
+            const q = [];
+            if(start){
+                q.push("start=" + encodeURIComponent(start));
+            }
+            if(end){
+                q.push("end=" + encodeURIComponent(end));
+            }
+            if(q.length){
+                url += "?" + q.join("&");
+            }
+            window.open(url, "_blank");
+        }
+        function downloadCSV(){
+            download("csv");
+        }
+        function downloadExcel(){
+            download("excel");
+        }
+    </script>
+    <script>
+        $(async function(){
+
+            try{
+
+                const response = await fetch("/api/table");
+
+                if(!response.ok){
+                    throw new Error("API Error : "+response.status);
+                }
+
+                const data = await response.json();
+
+                let html="";
+
+                data.forEach((item,index)=>{
+
+                    html+=`
+                    <tr>
+                        <td>${index+1}</td>
+                        <td>${item.datetime ?? ""}</td>
+                        <td>${Number(item.coal_total ?? 0).toFixed(1)}</td>
+                        <td>${Number(item.tree_total ?? 0).toFixed(1)}</td>
+                        <td>${Number(item.co2_total ?? 0).toFixed(1)}</td>
+                    </tr>`;
+                });
+
+                $("#tblData tbody").html(html);
+
+                $("#tblData").DataTable({
+                    pageLength:25,
+                    responsive:true
+                });
+
+            }catch(err){
+
+                console.error(err);
+
+            }
+
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const currentPath = window.location.pathname;
+            let currentPage = "index";
+            if (
+                currentPath.includes("admin.html")
+            ) {
+                currentPage = "admin";
+            }
+            
+            else if (
+                currentPath.includes("daily.html")
+            ) {
+                currentPage = "daily";
+            }
+
+            else if (
+                currentPath.includes("monthly.html")
+            ) {
+                currentPage = "monthly";
+            }
+
+            else if (
+                currentPath.includes("yearly.html")
+            ) {
+                currentPage = "yearly";
+            }
+
+            else if (
+                currentPath.includes("table.html")
+            ) {
+                currentPage = "table";
+            }
+
+            else {
+                currentPage = "index";
+            }
+            document
+                .querySelectorAll(".sidebar-item[data-page]")
+                .forEach(function (item) {
+                    item.classList.remove("active");
+                    if (item.dataset.page === currentPage) {
+                        item.classList.add("active");
+                    }
+
+                });
+
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,793 @@
+
+:root {
+    --dashboard-gap: clamp(10px, 0.8vw, 24px);
+    --dashboard-radius: clamp(10px, 0.7vw, 20px);
+    --dashboard-padding: clamp(12px, 1vw, 30px);
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+
+    background: #eef2f7;
+
+    /* mencegah zoom/layout horizontal */
+    overflow-x: hidden;
+}
+
+
+/* Dashboard utama */
+
+.nxl-container {
+    width: 100%;
+    min-height: 100dvh;
+}
+
+
+/* Content */
+
+.nxl-content {
+    width: 100%;
+    min-height: calc(100dvh - 80px);
+
+    padding-left: var(--dashboard-padding);
+    padding-right: var(--dashboard-padding);
+}
+
+.kpi-wrapper-up {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: var(--dashboard-gap);
+
+    width: 100%;
+}
+
+
+.kpi-wrapper {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: var(--dashboard-gap);
+
+    width: 100%;
+}
+
+
+.kpi-item {
+
+    display: flex;
+
+    align-items: center;
+
+    padding: clamp(10px, 1vw, 24px);
+
+    border-right: 1px solid #ddd;
+
+    min-height: clamp(80px, 6vw, 140px);
+
+    min-width: 0;
+}
+
+
+.kpi-icon {
+
+    width: clamp(55px, 4.5vw, 100px);
+    height: clamp(55px, 4.5vw, 100px);
+
+    min-width: clamp(55px, 4.5vw, 100px);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: clamp(24px, 2.2vw, 48px);
+
+    margin-right: clamp(10px, 1vw, 25px);
+
+    border-radius: var(--dashboard-radius);
+
+    background: #f8f9fa;
+
+    transition: .3s;
+}
+
+
+.kpi-icon i {
+    font-size: clamp(24px, 2.2vw, 48px);
+}
+
+
+.kpi-title {
+
+    font-size: clamp(16px, 1.5vw, 32px);
+
+    font-weight: 700;
+
+    color: #333;
+
+    line-height: 1.2;
+
+}
+
+
+.kpi-title small {
+
+    display: block;
+
+    color: #666;
+
+    font-size: clamp(12px, 1vw, 24px);
+
+    font-weight: 400;
+
+}
+
+
+.kpi-value {
+
+    margin-top: clamp(5px, .5vw, 12px);
+
+    font-size: clamp(20px, 2vw, 42px);
+
+    font-weight: 700;
+
+    color: #1976d2;
+
+}
+
+
+.kpi-value span {
+
+    font-size: clamp(12px, .9vw, 20px);
+
+    color: #555;
+}
+
+.status-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: clamp(6px, .6vw, 14px) 0;
+
+    border-bottom: 1px solid #eee;
+
+    font-size: clamp(13px, 1vw, 20px);
+}
+
+.image-factory {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+
+    /* Pertahankan rasio area */
+    aspect-ratio: 16 / 9;
+
+    min-height: 500px;
+
+    background-image: url('../../assets/images/cmwi-home.png');
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    background-color: #000;
+
+    border-radius: var(--dashboard-radius);
+
+    box-sizing: border-box;
+}
+
+.image-factory .card-body {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+.solar-header {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 20;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding:
+        clamp(10px, 1vw, 25px)
+        clamp(15px, 1.5vw, 35px);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,.72),
+            rgba(0,0,0,.25),
+            transparent
+        );
+
+    color: #fff;
+}
+
+
+/* Logo */
+
+.logo-section {
+
+    width: clamp(100px, 10vw, 220px);
+
+    flex-shrink: 0;
+}
+
+
+.logo-section img {
+
+    width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* Title */
+
+.title-section {
+
+    flex: 1;
+
+    text-align: center;
+
+    min-width: 0;
+
+}
+
+
+.title-section h1 {
+
+    margin: 0;
+
+    font-size: clamp(20px, 2vw, 40px);
+
+    font-weight: 700;
+
+    letter-spacing: clamp(1px, .15vw, 3px);
+
+}
+
+
+.title-section h5 {
+
+    margin-top: clamp(3px, .4vw, 8px);
+
+    font-size: clamp(12px, 1vw, 20px);
+
+    font-weight: 400;
+
+    opacity: .9;
+}
+
+
+/* Clock */
+
+.time-section {
+
+    min-width: clamp(150px, 12vw, 260px);
+
+    text-align: right;
+
+    font-weight: 600;
+
+    flex-shrink: 0;
+}
+
+
+#clock {
+
+    font-size: clamp(20px, 2vw, 38px);
+
+    font-weight: 700;
+
+    letter-spacing: clamp(1px, .15vw, 3px);
+}
+
+
+#date {
+
+    font-size: clamp(12px, .9vw, 20px);
+}
+
+
+.system-status {
+
+    margin-top: clamp(4px, .4vw, 10px);
+
+    padding:
+        clamp(4px, .35vw, 8px)
+        clamp(8px, .7vw, 16px);
+
+    border-radius: 30px;
+
+    background: #28a745;
+
+    display: inline-block;
+
+    font-size: clamp(10px, .7vw, 16px);
+
+    font-weight: 700;
+}
+
+.solar-info {
+
+    position: absolute;
+
+    bottom: clamp(15px, 1.5vw, 30px);
+
+    left: clamp(15px, 1.5vw, 30px);
+
+    width: clamp(260px, 20vw, 420px);
+
+    max-width: calc(100% - 30px);
+
+    padding:
+        clamp(14px, 1.2vw, 25px);
+
+    color: #fff;
+
+    background: rgba(0,38,209,.75);
+
+    backdrop-filter: blur(5px);
+
+    border-radius: var(--dashboard-radius);
+
+    z-index: 10;
+}
+
+
+.solar-info h4 {
+
+    color: #fff;
+
+    margin-bottom: clamp(10px, .8vw, 20px);
+
+    font-weight: 700;
+
+    font-size: clamp(16px, 1.3vw, 28px);
+}
+
+
+.info-item {
+
+    margin-bottom: clamp(6px, .5vw, 12px);
+
+    font-size: clamp(23px, 1vw, 40px);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: clamp(6px, .5vw, 12px);
+}
+
+.solar-right-info {
+
+    position: absolute;
+
+    right: clamp(15px, 1.5vw, 30px);
+
+    bottom: clamp(15px, 1.5vw, 30px);
+
+    width: clamp(350px, 38vw, 760px);
+
+    max-width: calc(100% - 30px);
+
+    background: rgba(0,38,209,.75);
+
+    backdrop-filter: blur(5px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: clamp(8px, .7vw, 15px);
+
+    padding: clamp(12px, 1vw, 20px);
+
+    z-index: 20;
+
+    border-radius: var(--dashboard-radius);
+}
+
+
+.info-content {
+
+    margin-bottom: clamp(5px, .5vw, 10px);
+
+    font-size: clamp(28px, 1.5vw, 40px);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: clamp(10px, 1vw, 20px);
+}
+
+
+.info-kanan {
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.info-kanan:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.5);
+}
+
+.dashboard-header-row {
+
+    display: flex;
+
+    align-items: stretch;
+
+    gap: var(--dashboard-gap);
+}
+
+
+.dashboard-col {
+
+    display: flex;
+
+    margin-bottom: var(--dashboard-gap);
+
+    min-width: 0;
+}
+
+
+.dashboard-col .card {
+
+    width: 100%;
+
+    min-height: clamp(280px, 32vh, 600px);
+
+    border-radius: var(--dashboard-radius);
+
+    overflow: hidden;
+}
+
+[id^="ratio"],
+[id^="power"],
+[id^="energy"],
+[id^="yield"] {
+
+    width: 100%;
+
+    max-width: 100%;
+}
+
+@media
+    (min-width: 1800px)
+    and (min-height: 900px) {
+
+    body {
+
+        font-size: 18px;
+
+    }
+
+
+    .nxl-content {
+
+        padding:
+            20px
+            30px;
+
+    }
+
+
+    .image-factory {
+
+        min-height: 720px;
+
+    }
+
+
+    .kpi-wrapper-up {
+
+        gap: 20px;
+
+    }
+
+
+    .kpi-wrapper {
+
+        gap: 20px;
+
+    }
+
+}
+
+@media
+    (min-width: 3000px)
+    and (min-height: 1600px) {
+
+    body {
+
+        font-size: 22px;
+
+    }
+
+
+    .nxl-content {
+
+        padding:
+            30px
+            50px;
+
+    }
+
+
+    .image-factory {
+
+        min-height: 1000px;
+
+    }
+
+
+    .kpi-title {
+
+        font-size: 38px;
+
+    }
+
+
+    .kpi-value {
+
+        font-size: 50px;
+
+    }
+
+}
+
+@media(max-width: 1200px) {
+
+    .kpi-wrapper-up {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .kpi-wrapper {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .solar-right-info {
+
+        width: 50%;
+
+    }
+
+}
+
+@media(max-width: 768px) {
+
+    .kpi-wrapper-up {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .kpi-wrapper {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .dashboard-header-row {
+
+        display: block;
+
+    }
+
+
+    .dashboard-col {
+
+        display: block;
+
+    }
+
+
+    .dashboard-col .card {
+
+        min-height: auto;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .image-factory {
+
+        min-height: 500px;
+
+    }
+
+
+    .solar-header {
+
+        padding: 10px;
+
+    }
+
+
+    .logo-section {
+
+        width: 80px;
+
+    }
+
+
+    .title-section h1 {
+
+        font-size: 16px;
+
+    }
+
+
+    .title-section h5 {
+
+        font-size: 10px;
+
+    }
+
+
+    .time-section {
+
+        min-width: 100px;
+
+    }
+
+
+    #clock {
+
+        font-size: 18px;
+
+    }
+
+
+    #date {
+
+        font-size: 10px;
+
+    }
+
+
+    .system-status {
+
+        font-size: 8px;
+
+    }
+
+
+    .solar-info {
+
+        left: 15px;
+
+        bottom: 15px;
+
+        width: 260px;
+
+    }
+
+
+    .solar-right-info {
+
+        position: absolute;
+
+        left: 15px;
+
+        right: 15px;
+
+        bottom: 15px;
+
+        width: auto;
+
+    }
+
+}
+
+:fullscreen {
+
+    width: 100vw;
+
+    height: 100vh;
+
+    overflow: hidden;
+
+}
+
+
+:fullscreen body {
+
+    width: 100vw;
+
+    height: 100vh;
+
+    overflow: hidden;
+
+}
+
+
+:fullscreen .nxl-container {
+
+    width: 100vw;
+
+    min-height: 100vh;
+
+}
+
+.tv-dashboard {
+
+    width: 100vw;
+
+    height: 100vh;
+
+    overflow: hidden;
+}
+
+
+.tv-dashboard .nxl-container {
+
+    width: 100vw;
+
+    min-height: 100vh;
+
+}
+.tv-dashboard::-webkit-scrollbar,
+:fullscreen::-webkit-scrollbar {
+
+    display: none;
+}
+
+
+.tv-dashboard,
+:fullscreen {
+
+    scrollbar-width: none;
+}

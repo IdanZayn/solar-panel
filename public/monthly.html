@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="keyword" content="" />
+    <meta name="author" content="flexilecode" />
+    <meta http-equiv="refresh" content="300" /> 
+    <title>Solar Panel | Dashboard</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/icon.ico" />
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/daterangepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/others.min.css" />
+    <script src="assets/js/protect.js"></script>
+</head>
+<body>
+    <main class="nxl-container">
+        <aside class="solar-sidebar">
+            <div class="sidebar-logo">
+                <a href="/">
+                    <img src="assets/images/cmwi.png" alt="CMWI">
+                </a>
+            </div>
+            <nav class="sidebar-menu">
+
+                <a href="/admin.html" class="sidebar-item" data-page="admin">
+                    <i class="fa fa-dashboard"></i>
+                    <span>Present Data</span>
+                </a>
+
+                <a href="/daily.html" class="sidebar-item" data-page="daily">
+                    <i class="fa fa-chart-line"></i>
+                    <span>Trend Harian</span>
+                </a>
+
+                <a href="/monthly.html" class="sidebar-item" data-page="monthly">
+                    <i class="fa fa-chart-line"></i>
+                    <span>Trend Bulanan</span>
+                </a>
+
+                <a href="/yearly.html" class="sidebar-item" data-page="yearly">
+                    <i class="fa fa-chart-line"></i>
+                    <span>Trend Tahunan</span>
+                </a>
+
+                <a href="/table.html" class="sidebar-item" data-page="table">
+                    <i class="fa fa-table"></i>
+                    <span>Download Data</span>
+                </a>
+
+            </nav>
+            <div class="sidebar-bottom">
+
+                <a href="/login.html" class="sidebar-item logout">
+                    <i class="fa fa-sign-out"></i>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+        </aside>
+        <div id="contentSlider">
+            
+            <div class="nxl-content page-harian">
+
+                <div class="main-content">
+
+                    <div class="row mt-4">
+
+                        <div class="col-xxl-12 col-md-12">
+
+                            <div class="stretch stretch-full">
+
+                                <div class="card-body custom-card-action p-0">
+
+                                    <div class="card">
+
+                                        <div class="card-header">
+                                            <h5>TREND DAYA BULANAN</h5>
+                                            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                                                <div>
+                                                    <label class="form-label mb-1">
+                                                        Filter Bulan
+                                                    </label>
+
+                                                    <input
+                                                        type="month"
+                                                        id="filterChart2Month"
+                                                        class="form-control"
+                                                    >
+                                                </div>
+
+                                                <div>
+                                                    <button
+                                                        type="button"
+                                                        id="downloadExcelBulan"
+                                                        class="btn btn-success mt-4"
+                                                    >
+                                                        <i class="fa fa-download"></i>
+                                                        Download Excel
+                                                    </button>
+                                                </div>
+
+                                                <div>
+                                                    <button
+                                                        type="button"
+                                                        id="resetChart2"
+                                                        class="btn btn-secondary mt-4"
+                                                    >
+                                                        Semua Bulan
+                                                    </button>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <div class="mb-2"><small id="infoChart2" class="text-muted"></small></div>
+
+                                            <div id="ratio-bulanan"></div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium text-uppercase mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>
+                    document.write(new Date().getFullYear());
+                </script>
+            </p>
+            <p><span>PT. Sarana Heksa Automasi Fokusindo</span></p>
+
+        </footer>
+    </main>
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="assets/vendors/js/daterangepicker.min.js"></script>
+    <script src="assets/vendors/js/apexcharts.min.js"></script>
+    <script src="assets/vendors/js/circle-progress.min.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/theme-customizer-init.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        function formatNumber(value, digit = 2){
+            value = Number(value);
+            if(isNaN(value)) value = 0;
+            return value.toLocaleString("id-ID",{
+                minimumFractionDigits:0,
+                maximumFractionDigits:digit
+            });
+        }
+        
+        function safeArray(arr){
+            if(!Array.isArray(arr)) return [];
+            return arr.map(v=>{
+                const n = parseInt(v);
+                return Number.isFinite(n)
+                    ? n
+                    : null;
+            });
+        }
+
+        // Data solar-data terakhir dari server, dipakai untuk tampilan "Semua Bulan"
+        let lastSolarData = null;
+
+        const NAMA_BULAN = [
+            "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+            "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        ];
+
+        // "2026-09" -> "September 2026"
+        function labelBulan(bulan){
+            const m = /^(\d{4})-(\d{2})$/.exec(bulan || "");
+            return m ? (NAMA_BULAN[(+m[2]) - 1] + " " + m[1]) : "";
+        }
+
+        // "YYYY-MM" bulan berjalan (dipakai sebagai default halaman)
+        function bulanBerjalan(){
+            const n = new Date();
+            return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0");
+        }
+
+        // "2026-09" -> "2026-09-01T00:00"
+        function awalBulan(bulan){
+            const m = /^(\d{4})-(\d{2})$/.exec(bulan || "");
+            return m ? (m[1] + "-" + m[2] + "-01T00:00") : null;
+        }
+
+        // "2026-09" -> "2026-09-30T23:59" (hari terakhir bulan itu, menghitung tahun kabisat dsb.)
+        function akhirBulan(bulan){
+            const m = /^(\d{4})-(\d{2})$/.exec(bulan || "");
+            if(!m){
+                return null;
+            }
+            const tahun = +m[1], bulanKe = +m[2];
+            const hariTerakhir = new Date(tahun, bulanKe, 0).getDate();
+            return m[1] + "-" + m[2] + "-" + String(hariTerakhir).padStart(2, "0") + "T23:59";
+        }
+
+        // Tampilan "Semua Bulan": rata-rata per bulan dari seluruh data yang tercatat
+        function tampilkanSemuaBulan(chart2){
+            const data = (chart2 && chart2.monthly) || {};
+            updateChart(
+                chart2Chart,
+                data.timestamp,
+                [
+                    { name: "PV", data: safeArray(data.p_v) },
+                    { name: "Irradiance", data: safeArray(data.transient_irradiance) },
+                    { name: "Load", data: safeArray(data.load) },
+                    { name: "Grid", data: safeArray(data.grid) },
+                    { name: "Export", data: safeArray(data.export_today) }
+                ]
+            );
+            const jumlah = Array.isArray(data.timestamp) ? data.timestamp.length : 0;
+            byId("infoChart2").textContent = jumlah > 0
+                ? "Menampilkan rata-rata per bulan dari " + jumlah + " bulan yang tercatat."
+                : "Belum ada data bulanan yang tercatat.";
+        }
+
+        // Tampilan satu bulan: rata-rata per hari, dari tanggal 1 sampai hari terakhir yang ada datanya
+        function tampilkanHarianBulan(daily, bulan, jumlah){
+            const data = daily || {};
+            updateChart(
+                chart2Chart,
+                data.timestamp,
+                [
+                    { name: "PV", data: safeArray(data.p_v) },
+                    { name: "Load", data: safeArray(data.load) },
+                    { name: "Grid", data: safeArray(data.grid) },
+                    { name: "Export", data: safeArray(data.export_today) }
+                ]
+            );
+            byId("infoChart2").textContent = jumlah > 0
+                ? "Menampilkan rata-rata harian bulan " + labelBulan(bulan) + ", " + jumlah + " hari tercatat."
+                : "Belum ada data pada bulan " + labelBulan(bulan) + ".";
+        }
+
+        function byId(id){
+            return document.getElementById(id);
+        }
+
+        // Terapkan filter bulan yang sedang ada di input #filterChart2Month.
+        // Kosong = kembali ke tampilan "Semua Bulan".
+        function terapkanFilterBulan(){
+            const bulan = byId("filterChart2Month").value;
+            if(!bulan){
+                if(lastSolarData){
+                    tampilkanSemuaBulan(lastSolarData.chart2);
+                }
+                return;
+            }
+            console.log(
+                "Chart 2 filter:",
+                bulan
+            );
+            socket.emit(
+                "chart2-filter-month",
+                { month: bulan }
+            );
+        }
+        function updateChart(
+            chart,
+            categories,
+            series
+        ) {
+
+            if (!chart) {
+                return;
+            }
+
+
+            chart.updateOptions(
+                {
+                    xaxis: {
+
+                        categories:
+                            Array.isArray(categories)
+                                ? categories
+                                : [],
+
+                        tickAmount: 10,
+
+                        labels: {
+
+                            show: true,
+
+                            rotate: 0,
+
+                            hideOverlappingLabels:
+                                true,
+
+                            formatter:
+                                function(value) {
+                                    return value;
+                                }
+                        }
+                    }
+                },
+
+                false,
+
+                false
+            );
+
+
+            chart.updateSeries(
+                series,
+                true
+            );
+        }
+        
+        socket.on("connect",()=>{
+            console.log("Socket Connected");
+        });
+        socket.on("solar-data",(data)=>{
+            lastSolarData = data;
+            // Hanya perbarui tampilan bila sedang di mode "Semua Bulan" (filter bulan kosong).
+            // Tampilan per-bulan (harian) tidak ikut realtime di sini; ia diperbarui lewat
+            // muat ulang halaman otomatis (meta refresh 15 menit di atas) atau memilih ulang filter.
+            if(!byId("filterChart2Month").value){
+                tampilkanSemuaBulan(data.chart2);
+            }
+        });
+        socket.on(
+            "chart2-filter-result",
+            function(result) {
+
+                console.log(
+                    "Chart 2 filter result:",
+                    result
+                );
+
+
+                if (!result.success) {
+
+                    alert(
+                        result.message ||
+                        "Data tidak ditemukan"
+                    );
+
+                    return;
+                }
+
+
+                const bulan = (result.filter && result.filter.month) || byId("filterChart2Month").value;
+                const daily = (result.chart2 && result.chart2.daily) || {};
+
+                tampilkanHarianBulan(
+                    daily,
+                    bulan,
+                    result.count || 0
+                );
+
+                console.log(
+                    `Chart 2: ${result.count} hari`
+                );
+
+            }
+        );
+
+        const options = {
+            chart:{
+                height:440,
+                type:"bar",
+                toolbar:{
+                    show:false
+                }
+            },
+            stroke:{
+                curve:"smooth",
+                width:3
+            },
+            dataLabels:{
+                enabled:false
+            },
+            series:[
+                {
+                    name:"PV",
+                    data:[]
+                },
+                {
+                    name:"Load",
+                    data:[]
+                },
+                {
+                    name:"Grid",
+                    data:[]
+                },
+                {
+                    name:"Export",
+                    data:[]
+                }
+            ],
+            xaxis: {
+
+                categories: [],
+
+                labels: {
+
+                    show: true,
+
+                    rotate: 0,
+
+                    hideOverlappingLabels: true,
+
+                    formatter: function(value) {
+
+                        return value;
+                    }
+                },
+
+                tickAmount: 10
+            },
+            yaxis:[
+                {
+                    title:{
+                        text:"Power (kW)"
+                    }
+                }
+            ]
+        };
+
+        document.addEventListener("DOMContentLoaded",()=>{
+            [
+                ["#ratio-bulanan", options, "chart2Chart"]
+            ].forEach(item=>{
+                window[item[2]] = new ApexCharts(
+                    document.querySelector(item[0]),
+                    item[1]
+                );
+                window[item[2]].render();
+            });
+
+            // Default halaman: bulan berjalan, dari tanggal 1
+            const bulanAwal = bulanBerjalan();
+            byId("filterChart2Month").value = bulanAwal;
+            terapkanFilterBulan();
+        });
+    </script>
+    <script>
+        byId("filterChart2Month").addEventListener(
+            "change",
+            terapkanFilterBulan
+        );
+        document.addEventListener("DOMContentLoaded", function () {
+            const currentPath = window.location.pathname;
+            let currentPage = "index";
+            if (
+                currentPath.includes("admin.html")
+            ) {
+                currentPage = "admin";
+            }
+            else if (
+                currentPath.includes("daily.html")
+            ) {
+                currentPage = "daily";
+            }
+
+            else if (
+                currentPath.includes("monthly.html")
+            ) {
+                currentPage = "monthly";
+            }
+
+            else if (
+                currentPath.includes("yearly.html")
+            ) {
+                currentPage = "yearly";
+            }
+
+            else if (
+                currentPath.includes("table.html")
+            ) {
+                currentPage = "table";
+            }
+
+            else {
+                currentPage = "index";
+            }
+            document
+                .querySelectorAll(".sidebar-item[data-page]")
+                .forEach(function (item) {
+                    item.classList.remove("active");
+                    if (item.dataset.page === currentPage) {
+                        item.classList.add("active");
+                    }
+
+                });
+
+        });
+        byId("resetChart2").addEventListener(
+            "click",
+            function(){
+                byId("filterChart2Month").value = "";
+                terapkanFilterBulan();
+            }
+        );
+
+        // Download Excel untuk satu bulan penuh (tanggal 1 sampai hari terakhir bulan itu),
+        // memakai route /export/excel yang sama dengan daily.html. Bulan yang dipakai mengikuti
+        // isian filter; bila filter sedang kosong (mode "Semua Bulan"), memakai bulan berjalan.
+        byId("downloadExcelBulan").addEventListener(
+            "click",
+            function(e){
+                e.preventDefault();
+                const bulan = byId("filterChart2Month").value || bulanBerjalan();
+                const awal = awalBulan(bulan);
+                const akhir = akhirBulan(bulan);
+                if(!awal || !akhir){
+                    alert("Bulan tidak valid");
+                    return;
+                }
+                window.location.href = "/export/excel?start=" +
+                    encodeURIComponent(awal) + "&end=" + encodeURIComponent(akhir);
+            }
+        );
+    </script>
+</body>
+
+</html>

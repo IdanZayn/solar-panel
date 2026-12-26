@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="keyword" content="" />
+    <meta name="author" content="flexilecode" />
+    <title>Solar Panel | Dashboard</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/icon.ico" />
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/daterangepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/others.min.css" />
+    <script src="assets/js/protect.js"></script>
+</head>
+<body>
+    <main class="nxl-container">
+        <!-- Main content -->
+        <div id="contentSlider">   
+            <div class="solar-header">
+                <div class="logo-section">
+                    <a href="/login.html"><img src="assets/images/cmwi.png"></a>
+                </div>
+                <div class="title-section">
+                    <h1>LISTRIK TENAGA SURYA</h1>
+                    <h5>太陽光発電システム</h5>
+                </div>
+                <div class="time-section">
+                    <div id="date"></div>
+                    <div id="clock"></div>
+
+                    <div class="system-status">
+                        ● Status Sistem : NORMAL
+                    </div>
+                </div>
+            </div>
+            <div class="solar-header">
+                <div class="logo-section">
+                    <a href="/" class="btn btn-info">MAIN PAGE</a>
+                </div>
+                <div class="title-section">
+                    <button disabled class="btn btn-danger">ADMIN DASHBOARD</button>
+                </div>
+                <div class="time-section">
+                    <a href="/table.html" class="btn btn-info">DOWNLOAD DATA</a>
+                </div>
+            </div> 
+            <div class="nxl-content slide-page">
+                <div class="main-content"> 
+                    <div class="row mt-4">
+                        <!-- <div class="col-xxl-3 col-md-3"> 
+                            <div class="card stretch stretch-full">
+                                <div class="card-body bg-primary text-white">
+                                    <div class="d-flex align-items-start justify-content-between">
+                                        <div class="kpi-item">
+                                            <img src="assets/images/cmwi.png" alt="" style="width: 100%;">
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start justify-content-between">
+                                        <div class="kpi-item">
+                                            <a href="/" class="btn btn-info">MAIN PAGE</a>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start justify-content-between">
+                                        <div class="kpi-item">
+                                            <a href="/admin.html" class="btn btn-danger">ADMIN DASHBOARD</a>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start justify-content-between">
+                                        <div class="kpi-item">
+                                            <a href="/table.html" class="btn btn-info">DOWNLOAD DATA</a>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start justify-content-between bg-white">
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon co2">
+                                                <i class="fa fa-bolt"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                   ENERGY
+                                                </div>
+                                                <div class="kpi-value" id="energy">
+                                                    0 <span>Kw</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex align-items-start justify-content-between bg-white">
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon co2">
+                                                <i class="fas fa-usd"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    Irradiance
+                                                </div>
+                                                <div class="kpi-value" id="transient_irradiance">
+                                                    0 <span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex align-items-start justify-content-between bg-white">
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon co2">
+                                                <i class="fas fa-usd"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    Reduction Social
+                                                </div>
+                                                <div class="kpi-value" id="total_tree_saved">
+                                                    0 <span>Home</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex align-items-start justify-content-between bg-white">
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon co2">
+                                                <i class="fas fa-usd"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    Performance Ratio
+                                                </div>
+                                                <div class="kpi-value" id="capacity">
+                                                    0 <span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="col-xxl-12 col-md-12">
+                            <div class="row">
+                                <div class="col-xxl-5">
+                                    <div class="stretch stretch-full">
+                                        <div class="card-body custom-card-action p-0">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h5>TREND DAYA</h5>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div id="ratio"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xxl-5">
+                                    <div class="stretch stretch-full">
+                                        <div class="card-body custom-card-action p-0">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h5>PRODUKSI ENERGI BULANAN</h5>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div id="ratio-bar"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xxl-2">
+                                    <div class="card stretch stretch-full">
+                                        <div class="card-body custom-card-action p-0">
+                                            <div class="card-header">  
+                                                <h5>Status System</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="system-list">
+                                                    <div class="status-row">
+                                                        <span>Inverter Online</span>
+                                                        <b id="invOnline">4 / 4</b>
+                                                    </div>
+                                                    <div class="status-row">
+                                                        <span>Irradiasi</span>
+                                                        <b id="transient_irradiance">0</b>
+                                                    </div>
+                                                    <!-- <div class="status-row">
+                                                        <span>Suhu Modul</span>
+                                                        <b id="tempModule">46.2 °C</b>
+                                                    </div>
+                                                    <div class="status-row">
+                                                        <span>Tegangan DC</span>
+                                                        <b id="voltDC">612.4 V</b>
+                                                    </div>
+                                                    <div class="status-row">
+                                                        <span>Tegangan AC</span>
+                                                        <b id="voltAC">399.1 V</b>
+                                                    </div>
+                                                    <div class="status-row">
+                                                        <span>Frekuensi</span>
+                                                        <b id="freq">50.02 Hz</b>
+                                                    </div> -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+                            <div class="row mt-4">
+                                <div class="col-xxl-12 col-md-12">
+                                    <div class="card stretch stretch-full">
+                                        <div class="card-body p-3">
+                                            <div class="kpi-wrapper">
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon energy">
+                                                        <i class="fa fa-line-chart"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            <small>Yield Energy Daily</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="yield_harian">
+                                                            0 <span>kWh</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon energy">
+                                                        <i class="fa fa-line-chart"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            <small>Exported Energy Daily</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="exp_today">
+                                                            0 <span>kWh</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon energy">
+                                                        <i class="fa fa-line-chart"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            <small>Selfuse Energy Daily</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="selfuse_today">
+                                                            0 <span>kWh</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon energy">
+                                                        <i class="fa fa-line-chart"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            <small>Grid Consumption Daily</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="grid_today">
+                                                            0 <span>kWh</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Current State -->
+                                <div class="col-xl-6 mb-4">
+                                    <div class="card stretch stretch-full">
+                                        <div class="card-header">
+                                            <h4>Current State</h4>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <div id="energyFlow" class="energy-flow-wrapper">
+
+                                                <svg viewBox="0 0 900 650" width="100%" height="100%">
+
+                                                    <!-- ==================== PATH ==================== -->
+
+                                                    <!-- PV -> CENTER -->
+                                                    <path id="pvPath"
+                                                        d="M450 160
+                                                            C450 240 450 260 450 325"
+                                                        stroke="#E6A436"
+                                                        stroke-width="6"
+                                                        fill="none"/>
+
+                                                    <!-- GRID -> CENTER -->
+                                                    <path id="gridPath"
+                                                        d="M160 325
+                                                            C250 325 330 325 450 325"
+                                                        stroke="#E6A436"
+                                                        stroke-width="6"
+                                                        fill="none"/>
+
+                                                    <!-- CENTER -> HOME -->
+                                                    <path id="homePath"
+                                                        d="M450 325
+                                                            C560 325 610 325 720 325"
+                                                        stroke="#5B8EE6"
+                                                        stroke-width="6"
+                                                        fill="none"/>
+
+                                                    <!-- CENTER -> BATTERY -->
+                                                    <path id="batteryPath"
+                                                        d="M450 325
+                                                            C450 420 450 470 450 540"
+                                                        stroke="#4CAF6D"
+                                                        stroke-width="6"
+                                                        fill="none"/>
+
+                                                    <!-- CENTER -> INVERTER -->
+                                                    <path id="invPath"
+                                                        d="M450 325
+                                                            C520 280 560 220 610 180"
+                                                        stroke="#5B8EE6"
+                                                        stroke-width="6"
+                                                        fill="none"/>
+
+                                                    <!-- ==================== MOVING DOT ==================== -->
+
+                                                    <circle r="8" fill="#E6A436">
+                                                        <animateMotion dur="2s" repeatCount="indefinite">
+                                                            <mpath href="#pvPath"/>
+                                                        </animateMotion>
+                                                    </circle>
+
+                                                    <circle r="8" fill="#E6A436">
+                                                        <animateMotion dur="2s" repeatCount="indefinite">
+                                                            <mpath href="#gridPath"/>
+                                                        </animateMotion>
+                                                    </circle>
+
+                                                    <circle r="8" fill="#5B8EE6">
+                                                        <animateMotion dur="2s" repeatCount="indefinite">
+                                                            <mpath href="#homePath"/>
+                                                        </animateMotion>
+                                                    </circle>
+
+                                                    <circle r="8" fill="#4CAF6D">
+                                                        <animateMotion dur="2s" repeatCount="indefinite">
+                                                            <mpath href="#batteryPath"/>
+                                                        </animateMotion>
+                                                    </circle>
+
+                                                    <circle r="8" fill="#5B8EE6">
+                                                        <animateMotion dur="2s" repeatCount="indefinite">
+                                                            <mpath href="#invPath"/>
+                                                        </animateMotion>
+                                                    </circle>
+
+                                                    <!-- ==================== SOLAR ==================== -->
+
+                                                    <g transform="translate(450,110)">
+                                                        <circle r="70"
+                                                                fill="white"
+                                                                stroke="#E6A436"
+                                                                stroke-width="3"/>
+
+                                                        <text y="-10"
+                                                            text-anchor="middle"
+                                                            font-size="52"
+                                                            fill="#E6A436">☀</text>
+
+                                                        <text id="current_pv"
+                                                            y="40"
+                                                            text-anchor="middle"
+                                                            font-size="24"
+                                                            fill="#E6A436">0 W</text>
+                                                    </g>
+
+                                                    <!-- ==================== GRID ==================== -->
+
+                                                    <g transform="translate(90,325)">
+                                                        <circle r="70"
+                                                                fill="white"
+                                                                stroke="#333"
+                                                                stroke-width="3"/>
+
+                                                        <text y="-5"
+                                                            text-anchor="middle"
+                                                            font-size="55">⚡</text>
+
+                                                        <text id="current_import"
+                                                            y="40"
+                                                            text-anchor="middle"
+                                                            font-size="24">0 W</text>
+                                                    </g>
+
+                                                    <!-- ==================== HOME ==================== -->
+
+                                                    <g transform="translate(760,325)">
+                                                        <circle r="70"
+                                                                fill="white"
+                                                                stroke="#5B8EE6"
+                                                                stroke-width="3"/>
+
+                                                        <text y="-5"
+                                                            text-anchor="middle"
+                                                            font-size="55"
+                                                            fill="#5B8EE6">⌂</text>
+
+                                                        <text id="current_home"
+                                                            y="40"
+                                                            text-anchor="middle"
+                                                            font-size="24"
+                                                            fill="#5B8EE6">0 W</text>
+                                                    </g>
+
+                                                    <!-- ==================== BATTERY ==================== -->
+
+                                                    <g transform="translate(450,560)">
+                                                        <circle r="70"
+                                                                fill="white"
+                                                                stroke="#4CAF6D"
+                                                                stroke-width="3"/>
+
+                                                        <text y="-5"
+                                                            text-anchor="middle"
+                                                            font-size="55"
+                                                            fill="#4CAF6D">🔋</text>
+
+                                                        <text id="current_battery"
+                                                            y="40"
+                                                            text-anchor="middle"
+                                                            font-size="24"
+                                                            fill="#4CAF6D">0 W</text>
+                                                    </g>
+
+                                                    <!-- ==================== INVERTER ==================== -->
+
+                                                    <g transform="translate(620,140)">
+                                                        <circle r="70"
+                                                                fill="white"
+                                                                stroke="#5B8EE6"
+                                                                stroke-width="3"/>
+
+                                                        <text y="-5"
+                                                            text-anchor="middle"
+                                                            font-size="55"
+                                                            fill="#5B8EE6">🖥</text>
+
+                                                        <text id="current_inverter"
+                                                            y="40"
+                                                            text-anchor="middle"
+                                                            font-size="24"
+                                                            fill="#5B8EE6">0 W</text>
+                                                    </g>
+
+                                                </svg>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- Power -->
+                                <div class="col-xl-6 mb-4">
+
+                                    <div class="card stretch stretch-full">
+
+                                        <div class="card-header">
+                                            <h4>Power</h4>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <div class="row text-center">
+
+                                                <div class="col">
+                                                    <h2 class="text-primary"
+                                                        id="power_inv">
+                                                        0
+                                                    </h2>
+                                                    <small>PV</small>
+                                                </div>
+
+                                                <div class="col">
+                                                    <h2 class="text-success"
+                                                        id="power_feed">
+                                                        0
+                                                    </h2>
+                                                    <small>Grid</small>
+                                                </div>
+
+                                                <div class="col">
+                                                    <h2 class="text-warning"
+                                                        id="power_load">
+                                                        0
+                                                    </h2>
+                                                    <small>Load</small>
+                                                </div>
+
+                                            </div>
+
+                                            <hr>
+
+                                            <div id="powerRealtime"></div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Donut -->
+                                <div class="col-xl-6 mb-4">
+
+                                    <div class="card stretch stretch-full">
+
+                                        <div class="card-header">
+
+                                            <h4>Energy Ratio</h4>
+
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <div id="energyRatio"></div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Yield Daily -->
+                                <div class="col-xl-6 mb-4">
+
+                                    <div class="card stretch stretch-full">
+
+                                        <div class="card-header">
+
+                                            <h4>Yield Daily</h4>
+
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <div class="row text-center">
+
+                                                <div class="col">
+                                                    <h2 class="text-primary"
+                                                        id="daily_yield">
+                                                        0
+                                                    </h2>
+                                                    <small>Yield Energy Daily</small>
+                                                </div>
+
+                                                <div class="col">
+                                                    <h2 class="text-success"
+                                                        id="daily_export">
+                                                        0
+                                                    </h2>
+                                                    <small>Export Energy Daily</small>
+                                                </div>
+
+                                                <div class="col">
+                                                    <h2 class="text-warning"
+                                                        id="daily_selfuse">
+                                                        0
+                                                    </h2>
+                                                    <small>Selfuse Energy Daily</small>
+                                                </div>
+
+                                            </div>
+
+                                            <hr>
+
+                                            <div id="yieldDaily"></div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>  
+                    
+                </div>
+            </div>
+        </div>
+        <!-- [ Footer ] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium text-uppercase mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>
+                    document.write(new Date().getFullYear());
+                </script>
+            </p>
+            <p><span>PT. Sarana Heksa Automasi Fokusindo</span></p>
+            <div class="d-flex align-items-center gap-4">
+            </div>
+        </footer>
+    </main>
+    <div class="theme-customizer">
+        <div class="customizer-handle">
+            <a href="javascript:void(0);" class="cutomizer-open-trigger bg-primary">
+                <i class="feather-settings"></i>
+            </a>
+        </div>
+        <div class="customizer-sidebar-wrapper">
+            <div class="customizer-sidebar-header px-4 ht-80 border-bottom d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">Theme Settings</h5>
+                <a href="javascript:void(0);" class="cutomizer-close-trigger d-flex">
+                    <i class="feather-x"></i>
+                </a>
+            </div>
+            <div class="customizer-sidebar-body position-relative p-4" data-scrollbar-target="#psScrollbarInit">
+                <!--! BEGIN: [Skins] !-->
+                <div class="position-relative px-3 pb-3 pt-4 mt-3 mb-5 border border-gray-2 theme-options-set">
+                    <label class="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label" style="top: -12px">Slider</label>
+                    <div class="row g-2 theme-options-items app-skin" id="appSkinList">
+                        <div class="row dashboard-toolbar">
+
+                        <button id="btnPrev" class="col-3 btn btn-primary">
+                            <i class="fa fa-arrow-left"></i>
+                        </button>
+
+                        <button id="btnPlay" class="col-3 btn btn-success">
+                            <i class="fa fa-play"></i>
+                        </button>
+
+                        <button id="btnPause" class="col-3 btn btn-warning">
+                            <i class="fa fa-pause"></i>
+                        </button>
+
+                        <button id="btnNext" class="col-3 btn btn-primary">
+                            <i class="fa fa-arrow-right"></i>
+                        </button>
+
+                        <button id="btnFullscreen" class="col-3 btn btn-dark">
+                            <i class="fa fa-expand"></i>
+                        </button>
+
+                        <select id="slideTime" class="form-select">
+
+                            <option value="5000">5 Detik</option>
+
+                            <option value="10000">10 Detik</option>
+
+                            <option value="15000">15 Detik</option>
+
+                            <option value="30000">30 Detik</option>
+
+                            <option value="60000">1 Menit</option>
+
+                            <option value="120000">2 Menit</option>
+
+                            <option value="300000">5 Menit</option>
+
+                            <option value="600000">10 Menit</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="slide-progress">
+                        <div id="progressBar"></div>
+                    </div>
+                    </div>
+                </div>
+                <div class="position-relative px-3 pb-3 pt-4 mt-3 mb-5 border border-gray-2 theme-options-set">
+                    <label class="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label" style="top: -12px">Download</label>
+                    <div class="row g-2 theme-options-items app-skin" id="appSkinList">
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <label>Tabel</label>
+                                <select id="tableName" class="form-control">
+                                    <option value="data_power_realtime">Power Realtime</option>
+                                    <option value="data_solar_panel_all">Solar Panel</option>
+                                    <option value="data_support">Support</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <label>Start Date</label>
+                                <input
+                                    type="date"
+                                    id="startDate"
+                                    class="form-control">
+                            </div>
+                            <div class="col-md-12">
+                                <label>End Date</label>
+                                <input
+                                    type="date"
+                                    id="endDate"
+                                    class="form-control">
+                            </div>
+                            <hr>
+                            <div class="col-md-12 d-flex align-items-end">
+                                <button
+                                    class="btn btn-success me-2"
+                                    onclick="downloadExcel()">
+                                    <i class="fa fa-file-excel"></i>
+                                    &nbsp; Excel
+                                </button>
+                                <button
+                                    class="btn btn-primary"
+                                    onclick="downloadCSV()">
+                                    <i class="fa fa-file-csv"></i>
+                                    &nbsp; CSV
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--! END: [Skins] !-->
+                <!--! BEGIN: [Typography] !-->
+                <div class="position-relative px-3 pb-3 pt-4 mt-3 mb-0 border border-gray-2 theme-options-set">
+                    <label class="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label" style="top: -12px">Typography</label>
+                    <div class="row g-2 theme-options-items font-family" id="fontFamilyList">
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-lato" name="font-family" value="1" data-font-family="app-font-family-lato" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-lato">Lato</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-rubik" name="font-family" value="2" data-font-family="app-font-family-rubik" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-rubik">Rubik</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-inter" name="font-family" value="3" data-font-family="app-font-family-inter" checked />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-inter">Inter</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-cinzel" name="font-family" value="4" data-font-family="app-font-family-cinzel" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-cinzel">Cinzel</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-nunito" name="font-family" value="6" data-font-family="app-font-family-nunito" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-nunito">Nunito</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-roboto" name="font-family" value="7" data-font-family="app-font-family-roboto" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-roboto">Roboto</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-ubuntu" name="font-family" value="8" data-font-family="app-font-family-ubuntu" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-ubuntu">Ubuntu</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-poppins" name="font-family" value="9" data-font-family="app-font-family-poppins" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-poppins">Poppins</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-raleway" name="font-family" value="10" data-font-family="app-font-family-raleway" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-raleway">Raleway</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-system-ui" name="font-family" value="11" data-font-family="app-font-family-system-ui" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-system-ui">System UI</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-noto-sans" name="font-family" value="12" data-font-family="app-font-family-noto-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-noto-sans">Noto Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-fira-sans" name="font-family" value="13" data-font-family="app-font-family-fira-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-fira-sans">Fira Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-work-sans" name="font-family" value="14" data-font-family="app-font-family-work-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-work-sans">Work Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-open-sans" name="font-family" value="15" data-font-family="app-font-family-open-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-open-sans">Open Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-maven-pro" name="font-family" value="16" data-font-family="app-font-family-maven-pro" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-maven-pro">Maven Pro</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-quicksand" name="font-family" value="17" data-font-family="app-font-family-quicksand" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-quicksand">Quicksand</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-montserrat" name="font-family" value="18" data-font-family="app-font-family-montserrat" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-montserrat">Montserrat</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-josefin-sans" name="font-family" value="19" data-font-family="app-font-family-josefin-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-josefin-sans">Josefin Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-ibm-plex-sans" name="font-family" value="20" data-font-family="app-font-family-ibm-plex-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-ibm-plex-sans">IBM Plex Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-source-sans-pro" name="font-family" value="5" data-font-family="app-font-family-source-sans-pro" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-source-sans-pro">Source Sans Pro</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-montserrat-alt" name="font-family" value="21" data-font-family="app-font-family-montserrat-alt" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-montserrat-alt">Montserrat Alt</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-roboto-slab" name="font-family" value="22" data-font-family="app-font-family-roboto-slab" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-roboto-slab">Roboto Slab</label>
+                        </div>
+                    </div>
+                </div>
+                <!--! END: [Typography] !-->
+            </div>
+            
+            <div class="customizer-sidebar-footer px-4 ht-60 border-top d-flex align-items-center gap-2">
+                <div class="flex-fill w-100">
+                    <a href="javascript:void(0);" class="btn btn-danger" data-style="reset-all-common-style">Reset Font</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="assets/vendors/js/daterangepicker.min.js"></script>
+    <script src="assets/vendors/js/apexcharts.min.js"></script>
+    <script src="assets/vendors/js/circle-progress.min.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/theme-customizer-init.min.js"></script>
+    <script src="assets/js/slider.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        function formatNumber(value, digit = 2){
+            value = Number(value);
+            if(isNaN(value)) value = 0;
+            return value.toLocaleString("id-ID",{
+                minimumFractionDigits:0,
+                maximumFractionDigits:digit
+            });
+        }
+
+        function setText(id, value, satuan = "", digit = 2) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const text = formatNumber(value, digit) + (satuan ? " " + satuan : "");
+            el.textContent = text;
+        }
+        function updateDashboard(d){
+
+            setText("yield_harian",d.yield_harian,"kWh");
+
+            setText("yield_bulan",d.yield_bulan,"kWh");
+
+            setText("yield_tahun",d.yield_tahun,"kWh");
+
+            setText("total_tree_saved",d.total_tree_saved,"Pohon");
+
+            setText("total_co2",d.total_co2,"t-CO₂");
+
+            setText("total_coal_saved",d.total_coal_saved,"TON");
+
+            setText("total_revenue",d.total_revenue,"IDR",1);
+
+            setText("capacity",d.capacity,"KWp");
+
+            setText("transient_irradiance",d.transient_irradiance,"W/m²");
+
+            setText("energy",d.p_v,"kWh");
+
+            setText("exp_today",d.exp_today,"kWh");
+
+            setText("selfuse_today",d.selfuse_today,"kWh");
+
+            setText("grid_today",d.grid_today,"kWh");
+
+            setText("current_import",d.current_import,"W");
+
+            setText("current_home",d.current_home,"W");
+
+            setText("current_pv",d.current_pv,"W");
+
+            setText("power_inv",d.power_inv,"W");
+
+            setText("power_feed",d.power_feed,"W");
+
+            setText("power_load",d.power_load,"W");
+
+            setText("daily_yield",d.daily_yield,"kWh");
+
+            setText("daily_export",d.daily_export,"kWh");
+
+            setText("daily_selfuse",d.daily_selfuse,"kWh");
+
+        }
+        function safeArray(arr){
+            if(!Array.isArray(arr)) return [];
+            return arr.map(v=>{
+                const n = parseFloat(v);
+                return Number.isFinite(n)
+                    ? n
+                    : null;
+            });
+        }
+        function updateChart(chart,categories,series){
+            if(!chart) return;
+            chart.updateOptions({
+                xaxis:{
+                    categories: Array.isArray(categories)
+                        ? categories
+                        : []
+                }
+            });
+            chart.updateSeries(series);
+        }
+        function updateCharts1(c){
+            updateChart(
+                chart1,
+                c.timestamp,
+                [
+                    {
+                        name:"PV",
+                        data:safeArray(c.p_v)
+                    },
+                    {
+                        name:"Irradiance",
+                        data:safeArray(c.transient_irradiance)
+                    },
+                    {
+                        name:"Load",
+                        data:safeArray(c.load)
+                    },
+                    {
+                        name:"Grid",
+                        data:safeArray(c.grid)
+                    }
+                ]
+            );
+        }
+        function updateCharts2(c){
+            updateChart(
+                chart2,
+                c.timestamp,
+                [
+                    {
+                        name:"Produksi",
+                        data:safeArray(c.total_energy)
+                    }
+                ]
+            );
+        }
+
+        function updateCharts3(c){
+            updateChart(
+                chart3,
+                c.timestamp,
+                [
+                    {
+                        name:"PV",
+                        data:safeArray(c.p_v)
+                    },
+                    {
+                        name:"Grid",
+                        data:safeArray(c.grid)
+                    },
+                    {
+                        name:"Load",
+                        data:safeArray(c.load)
+                    }
+                ]
+            );
+        }
+
+        function updateCharts4(c){
+            if(!chart4) return;
+            chart4.updateSeries([
+                c.export_percent[0] ?? 0,
+                c.load_percent[0] ?? 0
+            ]);
+        }
+
+        function updateCharts5(c){
+            updateChart(
+                chart5,
+                c.timestamp,
+                [
+                    {
+                    name:"Yield_Daily",
+                    data:safeArray(c.yield)
+                },
+                {
+                    name:"Export_Daily",
+                    data:safeArray(c.export)
+                },
+                {
+                    name:"Selfuse_Daily",
+                    data:safeArray(c.selfuse)
+                }
+            ]);
+        }
+
+        socket.on("connect",()=>{
+            console.log("Socket Connected");
+        });
+        socket.on("solar-data",(data)=>{
+            console.log(data);
+            updateDashboard(data.dashboard);
+            updateCharts1(data.chart1);
+            updateCharts2(data.chart2);
+            updateCharts3(data.chart3);
+            updateCharts4(data.chart4);
+            updateCharts5(data.chart5);
+        });
+
+        const options = {
+            chart:{
+                height:240,
+                type:"area",
+                toolbar:{
+                    show:false
+                }
+            },
+            stroke:{
+                curve:"smooth",
+                width:3
+            },
+            dataLabels:{
+                enabled:false
+            },
+            series:[
+                {
+                    name:"PV",
+                    data:[]
+                },
+                {
+                    name:"Irradiance",
+                    data:[]
+                },
+                {
+                    name:"Load",
+                    data:[]
+                },
+                {
+                    name:"Grid",
+                    data:[]
+                }
+            ],
+            xaxis:{
+                categories:[],
+                labels:{
+                    showDuplicates:false,
+                    hideOverlappingLabels:true,
+                    trim:true,
+                    rotate: 0
+                }
+            },
+            yaxis:[
+                {
+                    title:{
+                        text:"Power (W)"
+                    }
+                },
+                {
+                    opposite:true,
+                    title:{
+                        text:"Irradiance"
+                    }
+                }
+            ]
+        };
+
+        const optionsbar={
+            chart:{
+                height:240,
+                type:"bar",
+                toolbar:{
+                    show:false
+                }
+            },
+            dataLabels:{
+                enabled:false
+            },
+            series:[
+                {
+                    name:"Produksi",
+                    data:[]
+                }
+            ],
+            xaxis:{
+                categories:[]
+            }
+        };
+
+        const optionsline = {
+            chart: {
+                type: 'line',
+                height: 520,
+            },
+            series: [{
+                name: 'Pv',
+                data: []
+            }, {
+                name: 'Grid',
+                data: []
+            }, {
+                name: 'Load',
+                data: []
+            }],
+            stroke: { curve: 'smooth', width: 2 },
+            xaxis:{
+                categories:[],
+                labels:{
+                    showDuplicates:false,
+                    hideOverlappingLabels:true,
+                    trim:true,
+                    rotate:0,
+                }
+            },
+            yaxis:{
+                labels:{
+                    formatter:function(value){
+                        return Number(value).toLocaleString("id-ID",{
+                            minimumFractionDigits:0,
+                            maximumFractionDigits:1
+                        });
+                    }
+                }
+            }
+        };
+
+        const optionsDonut = {
+            chart: {
+                type: 'donut',
+                height: 300
+            },
+            series: [
+                {
+                    name:"Export Energy Daily",
+                    data:[]
+                },
+                {
+                    name:"Self-Use Energy Daily",
+                    data:[]
+                }
+            ],
+            labels: ['Export Energy Daily', 'Self-Use Energy Daily'],
+            colors: ['#f6c23e', '#4e73df'],
+            legend: {
+                position: 'bottom'
+            }
+        };
+
+        const optionsbar2 = {
+            chart: {
+                type: 'bar',
+                height: 300
+            },
+            series: [{
+                name: 'Yield',
+                data: []
+            }, {
+                name: 'Export',
+                data: []
+            }, {
+                name: 'Selfuse',
+                data: []
+            }],
+            xaxis: {
+                categories: []
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded",()=>{
+            [
+                ["#ratio",options,"chart1"],
+                ["#ratio-bar",optionsbar,"chart2"],
+                ["#powerRealtime",optionsline,"chart3"],
+                ["#energyRatio",optionsDonut,"chart4"],
+                ["#yieldDaily",optionsbar2,"chart5"]
+            ].forEach(item=>{
+                window[item[2]] = new ApexCharts(
+                    document.querySelector(item[0]),
+                    item[1]
+                );
+                window[item[2]].render();
+            });
+        });
+    </script>
+    <script>
+        function download(type){
+            const table=document.getElementById("tableName").value;
+            const start=document.getElementById("startDate").value;
+            const end=document.getElementById("endDate").value;
+            let url=`/export/${type}?table=${table}`;
+            if(start!="")
+                url+="&start="+start;
+            if(end!="")
+                url+="&end="+end;
+            window.open(url,"_blank");
+        }
+        function downloadCSV(){
+            download("csv");
+        }
+        function downloadExcel(){
+            download("excel");
+        }
+    </script>
+    <script>
+        document.getElementById("btnNext").onclick=nextPage;
+        document.getElementById("btnPrev").onclick=prevPage;
+        document.getElementById("btnPause").onclick=stopSlide;
+        document.getElementById("btnPlay").onclick=startSlide;
+        document.getElementById("btnFullscreen").onclick=()=>{
+            if(!document.fullscreenElement){
+                document.documentElement.requestFullscreen();
+            }else{
+                document.exitFullscreen();
+            }
+        };
+        document.getElementById("slideTime").addEventListener("change",function(){
+            duration=Number(this.value);
+            localStorage.setItem("slideDuration",duration);
+            startSlide();
+        });
+    </script>
+    <script>
+        function updateEnergyFlow(d){
+            const home=document.getElementById("dotHome");
+            const battery=document.getElementById("dotBattery");
+            if(Number(d.current_home)>0){
+                home.style.display="block";
+            }else{
+                home.style.display="none";
+            }
+
+            if(Number(d.current_battery)>0){
+                battery.style.display="block";
+            }else{
+                battery.style.display="none";
+            }
+        }
+    </script>
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').innerHTML = now.toLocaleDateString('id-ID', optionsDate);
+            const optionsTime = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('clock').innerHTML = now.toLocaleTimeString('id-ID', optionsTime);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+
+</html>

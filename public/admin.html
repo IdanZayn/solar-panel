@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="keyword" content="" />
+    <meta name="author" content="flexilecode" />
+    <meta http-equiv="refresh" content="300" /> 
+    <title>Solar Panel | Dashboard</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/icon.ico" />
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/vendors.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/vendors/css/daterangepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/others.min.css" />
+    <script src="assets/js/protect.js"></script>
+</head>
+<body>
+    <main class="nxl-container">
+        <!-- Main content -->
+        <div id="contentSlider">   
+            <aside class="solar-sidebar">
+                <div class="sidebar-logo">
+                    <a href="/">
+                        <img src="assets/images/cmwi.png" alt="CMWI">
+                    </a>
+                </div>
+                <nav class="sidebar-menu">
+
+                    <a href="/admin.html" class="sidebar-item" data-page="admin">
+                        <i class="fa fa-dashboard"></i>
+                        <span>Present Data</span>
+                    </a>
+
+                    <a href="/daily.html" class="sidebar-item" data-page="daily">
+                        <i class="fa fa-chart-line"></i>
+                        <span>Trend Harian</span>
+                    </a>
+
+                    <a href="/monthly.html" class="sidebar-item" data-page="monthly">
+                        <i class="fa fa-chart-line"></i>
+                        <span>Trend Bulanan</span>
+                    </a>
+
+                    <a href="/yearly.html" class="sidebar-item" data-page="yearly">
+                        <i class="fa fa-chart-line"></i>
+                        <span>Trend Tahunan</span>
+                    </a>
+
+                    <a href="/table.html" class="sidebar-item" data-page="table">
+                        <i class="fa fa-table"></i>
+                        <span>Download Data</span>
+                    </a>
+
+                </nav>
+                <div class="sidebar-bottom">
+
+                    <a href="/login.html" class="sidebar-item logout">
+                        <i class="fa fa-sign-out"></i>
+                        <span>Logout</span>
+                    </a>
+
+                </div>
+            </aside>
+            <div class="nxl-content slide-page">
+                <div class="main-content"> 
+                    <div class="row mt-4">
+                        <div class="col-xxl-12 col-md-12">  
+                            <div class="row mt-4">
+                                <div class="col-xxl-12 col-md-12">
+                                    <div class="card stretch stretch-full">
+                                        <div class="card-body p-3">
+                                            <div class="kpi-wrapper">
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon energy">
+                                                        <i class="fa fa-line-chart"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            <small>Produksi Energy Hari ini</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="pv_today">
+                                                            0 <span>kWh</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon energy">
+                                                        <i class="fa fa-line-chart"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            <small>Penggunaan PLN Hari ini</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="gridimport_today">
+                                                            0 <span>kWh</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon energy">
+                                                        <i class="fa fa-line-chart"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            <small>Penggunaan Energy Hari ini</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="load_today">
+                                                            0 <span>kWh</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon energy">
+                                                        <i class="fa fa-line-chart"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            <small>Produksi Energy</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="p_v">
+                                                            0 <span>kWh</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>  
+                    <div class="row">
+                        <!--3-->
+                        <!-- <div class="col-xxl-12 col-md-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body p-3">
+                                    <div class="kpi-wrapper">
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon energy">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    ENERGI HARI INI
+                                                    <small>本日の発電量</small>
+                                                </div>
+                                                <div class="kpi-value" id="yield_harian">
+                                                    0 <span>kWh</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon month">
+                                                <i class="far fa-calendar-alt"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    ENERGI BULAN INI
+                                                    <small>今月の発電量</small>
+                                                </div>
+                                                <div class="kpi-value" id="yield_bulan">
+                                                    0 <span>kWh</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon year">
+                                                <i class="fas fa-chart-bar"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    ENERGI TAHUN INI
+                                                    <small>今年の発電量</small>
+                                                </div>
+                                                <div class="kpi-value" id="yield_tahun">
+                                                    0 <span>kWh</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon co2">
+                                                <i class="fas fa-usd"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    REVENUE TOTAL
+                                                    <small>収益</small>
+                                                </div>
+                                                <div class="kpi-value" id="total_revenue">
+                                                    0 <span>IDR</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="col-xxl-12 col-md-12">
+                            <div class="row">
+                                <div class="col-xxl-12 col-md-12">
+                                    <div class="card stretch stretch-full">
+                                        <div class="card-body p-3">
+                                            <div class="kpi-wrapper">
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon co2">
+                                                        <i class="fas fa-cloud"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            PENGURANGAN CO₂ HARIAN
+                                                            <small>CO₂削減量</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="hari_co2">
+                                                            0 <span>Ton</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon co2">
+                                                        <i class="fas fa-cloud"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            PENGURANGAN CO₂ BULANAN
+                                                            <small>CO₂削減量</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="bulan_co2">
+                                                            0 <span>Ton</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon co2">
+                                                        <i class="fas fa-cloud"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            PENGURANGAN CO₂ TAHUNAN
+                                                            <small>CO₂削減量</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="tahun_co2">
+                                                            0 <span>Ton</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                 <div class="kpi-item">
+                                                    <div class="kpi-icon co2">
+                                                        <i class="fas fa-cloud"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            PENGURANGAN CO₂ TOTAL
+                                                            <small>CO₂削減量</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="total_co2">
+                                                            0 <span>Ton</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xxl-12 col-md-12">
+                                    <div class="card stretch stretch-full">
+                                        <div class="card-body p-3">
+                                            <div class="kpi-wrapper">
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon industry">
+                                                        <i class="fas fa-industry"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            BATU BARA HARIAN
+                                                            <small>COAL削減量</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="hari_coal_saved">
+                                                            0 <span>Ton</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon industry">
+                                                        <i class="fas fa-industry"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            BATU BARA BULANAN
+                                                            <small>COAL削減量</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="bulan_coal_saved">
+                                                            0 <span>Ton</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon industry">
+                                                        <i class="fas fa-industry"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            BATU BARA TAHUNAN
+                                                            <small>COAL削減量</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="tahun_coal_saved">
+                                                            0 <span>Ton</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon industry">
+                                                        <i class="fas fa-industry"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            BATU BARA TOTAL
+                                                            <small>COAL削減量</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="total_coal_saved">
+                                                            0 <span>Ton</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xxl-12 col-md-12">
+                                    <div class="card stretch stretch-full">
+                                        <div class="card-body p-3">
+                                            <div class="kpi-wrapper">
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon tree">
+                                                        <i class="fas fa-tree"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            POHON HARIAN
+                                                            <small>植樹の効果</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="hari_tree_saved">
+                                                            0 <span>Pohon</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon tree">
+                                                        <i class="fas fa-tree"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            POHON BULANAN
+                                                            <small>植樹の効果</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="bulan_tree_saved">
+                                                            0 <span>Pohon</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon tree">
+                                                        <i class="fas fa-tree"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            POHON TAHUNAN
+                                                            <small>植樹の効果</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="tahun_tree_saved">
+                                                            0 <span>Pohon</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="kpi-item">
+                                                    <div class="kpi-icon tree">
+                                                        <i class="fas fa-tree"></i>
+                                                    </div>
+                                                    <div class="kpi-content">
+                                                        <div class="kpi-title">
+                                                            POHON TOTAL
+                                                            <small>植樹の効果</small>
+                                                        </div>
+                                                        <div class="kpi-value" id="total_tree_saved">
+                                                            0 <span>Pohon</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-12 col-md-12">
+                            <div class="card stretch stretch-full">
+                                <div class="card-body">
+                                    <div class="kpi-wrapper">
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon co2">
+                                                <i class="fas fa-usd"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    REVENUE HARIAN
+                                                    <small>収益</small>
+                                                </div>
+                                                <div class="kpi-value" id="hari_revenue">
+                                                    0 <span>IDR</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon co2">
+                                                <i class="fas fa-usd"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    REVENUE BULANAN
+                                                    <small>収益</small>
+                                                </div>
+                                                <div class="kpi-value" id="bulan_revenue">
+                                                    0 <span>IDR</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="kpi-item">
+                                            <div class="kpi-icon co2">
+                                                <i class="fas fa-usd"></i>
+                                            </div>
+                                            <div class="kpi-content">
+                                                <div class="kpi-title">
+                                                    REVENUE TAHUNAN
+                                                    <small>収益</small>
+                                                </div>
+                                                <div class="kpi-value" id="tahun_revenue">
+                                                    0 <span>IDR</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                    
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- [ Footer ] start -->
+        <footer class="footer">
+            <p class="fs-11 text-muted fw-medium text-uppercase mb-0 copyright">
+                <span>Copyright ©</span>
+                <script>
+                    document.write(new Date().getFullYear());
+                </script>
+            </p>
+            <p><span>PT. Sarana Heksa Automasi Fokusindo</span></p>
+            <div class="d-flex align-items-center gap-4">
+            </div>
+        </footer>
+    </main>
+    <div class="theme-customizer">
+        <div class="customizer-handle">
+            <a href="javascript:void(0);" class="cutomizer-open-trigger bg-primary">
+                <i class="feather-settings"></i>
+            </a>
+        </div>
+        <div class="customizer-sidebar-wrapper">
+            <div class="customizer-sidebar-header px-4 ht-80 border-bottom d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">Theme Settings</h5>
+                <a href="javascript:void(0);" class="cutomizer-close-trigger d-flex">
+                    <i class="feather-x"></i>
+                </a>
+            </div>
+            <div class="customizer-sidebar-body position-relative p-4" data-scrollbar-target="#psScrollbarInit">
+                <!--! BEGIN: [Skins] !-->
+                <div class="position-relative px-3 pb-3 pt-4 mt-3 mb-5 border border-gray-2 theme-options-set">
+                    <label class="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label" style="top: -12px">Slider</label>
+                    <div class="row g-2 theme-options-items app-skin" id="appSkinList">
+                        <div class="row dashboard-toolbar">
+
+                        <button id="btnPrev" class="col-3 btn btn-primary">
+                            <i class="fa fa-arrow-left"></i>
+                        </button>
+
+                        <button id="btnPlay" class="col-3 btn btn-success">
+                            <i class="fa fa-play"></i>
+                        </button>
+
+                        <button id="btnPause" class="col-3 btn btn-warning">
+                            <i class="fa fa-pause"></i>
+                        </button>
+
+                        <button id="btnNext" class="col-3 btn btn-primary">
+                            <i class="fa fa-arrow-right"></i>
+                        </button>
+
+                        <button id="btnFullscreen" class="col-3 btn btn-dark">
+                            <i class="fa fa-expand"></i>
+                        </button>
+
+                        <select id="slideTime" class="form-select">
+
+                            <option value="5000">5 Detik</option>
+
+                            <option value="10000">10 Detik</option>
+
+                            <option value="15000">15 Detik</option>
+
+                            <option value="30000">30 Detik</option>
+
+                            <option value="60000">1 Menit</option>
+
+                            <option value="120000">2 Menit</option>
+
+                            <option value="300000">5 Menit</option>
+
+                            <option value="600000">10 Menit</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="slide-progress">
+                        <div id="progressBar"></div>
+                    </div>
+                    </div>
+                </div>
+                <div class="position-relative px-3 pb-3 pt-4 mt-3 mb-5 border border-gray-2 theme-options-set">
+                    <label class="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label" style="top: -12px">Download</label>
+                    <div class="row g-2 theme-options-items app-skin" id="appSkinList">
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <label>Tabel</label>
+                                <select id="tableName" class="form-control">
+                                    <option value="data_power_realtime">Power Realtime</option>
+                                    <option value="data_solar_panel_all">Solar Panel</option>
+                                    <option value="data_support">Support</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <label>Start Date</label>
+                                <input
+                                    type="date"
+                                    id="startDate"
+                                    class="form-control">
+                            </div>
+                            <div class="col-md-12">
+                                <label>End Date</label>
+                                <input
+                                    type="date"
+                                    id="endDate"
+                                    class="form-control">
+                            </div>
+                            <hr>
+                            <div class="col-md-12 d-flex align-items-end">
+                                <button
+                                    class="btn btn-success me-2"
+                                    onclick="downloadExcel()">
+                                    <i class="fa fa-file-excel"></i>
+                                    &nbsp; Excel
+                                </button>
+                                <button
+                                    class="btn btn-primary"
+                                    onclick="downloadCSV()">
+                                    <i class="fa fa-file-csv"></i>
+                                    &nbsp; CSV
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--! END: [Skins] !-->
+                <!--! BEGIN: [Typography] !-->
+                <div class="position-relative px-3 pb-3 pt-4 mt-3 mb-0 border border-gray-2 theme-options-set">
+                    <label class="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label" style="top: -12px">Typography</label>
+                    <div class="row g-2 theme-options-items font-family" id="fontFamilyList">
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-lato" name="font-family" value="1" data-font-family="app-font-family-lato" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-lato">Lato</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-rubik" name="font-family" value="2" data-font-family="app-font-family-rubik" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-rubik">Rubik</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-inter" name="font-family" value="3" data-font-family="app-font-family-inter" checked />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-inter">Inter</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-cinzel" name="font-family" value="4" data-font-family="app-font-family-cinzel" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-cinzel">Cinzel</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-nunito" name="font-family" value="6" data-font-family="app-font-family-nunito" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-nunito">Nunito</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-roboto" name="font-family" value="7" data-font-family="app-font-family-roboto" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-roboto">Roboto</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-ubuntu" name="font-family" value="8" data-font-family="app-font-family-ubuntu" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-ubuntu">Ubuntu</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-poppins" name="font-family" value="9" data-font-family="app-font-family-poppins" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-poppins">Poppins</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-raleway" name="font-family" value="10" data-font-family="app-font-family-raleway" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-raleway">Raleway</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-system-ui" name="font-family" value="11" data-font-family="app-font-family-system-ui" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-system-ui">System UI</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-noto-sans" name="font-family" value="12" data-font-family="app-font-family-noto-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-noto-sans">Noto Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-fira-sans" name="font-family" value="13" data-font-family="app-font-family-fira-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-fira-sans">Fira Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-work-sans" name="font-family" value="14" data-font-family="app-font-family-work-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-work-sans">Work Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-open-sans" name="font-family" value="15" data-font-family="app-font-family-open-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-open-sans">Open Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-maven-pro" name="font-family" value="16" data-font-family="app-font-family-maven-pro" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-maven-pro">Maven Pro</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-quicksand" name="font-family" value="17" data-font-family="app-font-family-quicksand" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-quicksand">Quicksand</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-montserrat" name="font-family" value="18" data-font-family="app-font-family-montserrat" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-montserrat">Montserrat</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-josefin-sans" name="font-family" value="19" data-font-family="app-font-family-josefin-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-josefin-sans">Josefin Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-ibm-plex-sans" name="font-family" value="20" data-font-family="app-font-family-ibm-plex-sans" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-ibm-plex-sans">IBM Plex Sans</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-source-sans-pro" name="font-family" value="5" data-font-family="app-font-family-source-sans-pro" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-source-sans-pro">Source Sans Pro</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-montserrat-alt" name="font-family" value="21" data-font-family="app-font-family-montserrat-alt" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-montserrat-alt">Montserrat Alt</label>
+                        </div>
+                        <div class="col-6 text-center single-option">
+                            <input type="radio" class="btn-check" id="app-font-family-roboto-slab" name="font-family" value="22" data-font-family="app-font-family-roboto-slab" />
+                            <label class="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" for="app-font-family-roboto-slab">Roboto Slab</label>
+                        </div>
+                    </div>
+                </div>
+                <!--! END: [Typography] !-->
+            </div>
+            
+            <div class="customizer-sidebar-footer px-4 ht-60 border-top d-flex align-items-center gap-2">
+                <div class="flex-fill w-100">
+                    <a href="javascript:void(0);" class="btn btn-danger" data-style="reset-all-common-style">Reset Font</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="assets/vendors/js/daterangepicker.min.js"></script>
+    <script src="assets/vendors/js/apexcharts.min.js"></script>
+    <script src="assets/vendors/js/circle-progress.min.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/theme-customizer-init.min.js"></script>
+    <script src="assets/js/slider.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        function formatNumber(value, digit = 2){
+            value = Number(value);
+            if(isNaN(value)) value = 0;
+            return value.toLocaleString("id-ID",{
+                minimumFractionDigits:0,
+                maximumFractionDigits:digit
+            });
+        }
+
+        function setText(id, value, satuan = "", digit = 2) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const text = formatNumber(value, digit) + (satuan ? " " + satuan : "");
+            el.textContent = text;
+        }
+        function updateDashboard(d){
+
+            setText("pv_today",d.pv_today,"kWh");
+            setText("gridimport_today",d.gridimport_today,"kWh");
+            setText("load_today",d.load_today,"kWh");
+            setText("p_v",d.p_v,"kWh");
+
+            setText("hari_tree_saved",d.hari_tree_saved,"Pohon");
+            setText("bulan_tree_saved",d.bulan_tree_saved,"Pohon");
+            setText("tahun_tree_saved",d.tahun_tree_saved,"Pohon");
+            setText("total_tree_saved",d.total_tree_saved,"Pohon");
+
+            setText("hari_co2",d.hari_co2,"t-CO₂");
+            setText("bulan_co2",d.bulan_co2,"t-CO₂");
+            setText("tahun_co2",d.tahun_co2,"t-CO₂");
+            setText("total_co2",d.total_co2,"t-CO₂");
+
+            setText("hari_coal_saved",d.hari_coal_saved,"TON");
+            setText("bulan_coal_saved",d.bulan_coal_saved,"TON");
+            setText("tahun_coal_saved",d.tahun_coal_saved,"TON");
+            setText("total_coal_saved",d.total_coal_saved,"TON");
+
+            setText("total_revenue",d.total_revenue,"IDR",1);
+            setText("hari_revenue",d.hari_revenue,"IDR",1);
+            setText("bulan_revenue",d.bulan_revenue,"IDR",1);
+            setText("tahun_revenue",d.tahun_revenue,"IDR",1);
+            setText("total_revenue",d.total_revenue,"IDR",1);
+
+            setText("capacity",d.capacity,"KWp");
+            setText("grid_now",d.pv);
+            setText("home_now",d.pv*1000/240);
+
+        }
+        socket.on("connect",()=>{
+            console.log("Socket Connected");
+        });
+        socket.on("solar-data",(data)=>{
+            console.log(data);
+            updateDashboard(data.dashboard);
+        });
+    </script>
+    <script>
+        function download(type){
+            const table=document.getElementById("tableName").value;
+            const start=document.getElementById("startDate").value;
+            const end=document.getElementById("endDate").value;
+            let url=`/export/${type}?table=${table}`;
+            if(start!="")
+                url+="&start="+start;
+            if(end!="")
+                url+="&end="+end;
+            window.open(url,"_blank");
+        }
+        function downloadCSV(){
+            download("csv");
+        }
+        function downloadExcel(){
+            download("excel");
+        }
+    </script>
+    <script>
+        document.getElementById("btnNext").onclick=nextPage;
+        document.getElementById("btnPrev").onclick=prevPage;
+        document.getElementById("btnPause").onclick=stopSlide;
+        document.getElementById("btnPlay").onclick=startSlide;
+        document.getElementById("btnFullscreen").onclick=()=>{
+            if(!document.fullscreenElement){
+                document.documentElement.requestFullscreen();
+            }else{
+                document.exitFullscreen();
+            }
+        };
+        document.getElementById("slideTime").addEventListener("change",function(){
+            duration=Number(this.value);
+            localStorage.setItem("slideDuration",duration);
+            startSlide();
+        });
+    </script>
+    <script>
+        function updateEnergyFlow(d){
+            const home=document.getElementById("dotHome");
+            const battery=document.getElementById("dotBattery");
+            if(Number(d.current_home)>0){
+                home.style.display="block";
+            }else{
+                home.style.display="none";
+            }
+
+            if(Number(d.current_battery)>0){
+                battery.style.display="block";
+            }else{
+                battery.style.display="none";
+            }
+        }
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const currentPath = window.location.pathname;
+            let currentPage = "index";
+            if (
+                currentPath.includes("admin.html")
+            ) {
+                currentPage = "admin";
+            }
+            else if (
+                currentPath.includes("daily.html")
+            ) {
+                currentPage = "daily";
+            }
+
+            else if (
+                currentPath.includes("monthly.html")
+            ) {
+                currentPage = "monthly";
+            }
+
+            else if (
+                currentPath.includes("yearly.html")
+            ) {
+                currentPage = "yearly";
+            }
+
+            else if (
+                currentPath.includes("table.html")
+            ) {
+                currentPage = "table";
+            }
+
+            else {
+                currentPage = "index";
+            }
+            document
+                .querySelectorAll(".sidebar-item[data-page]")
+                .forEach(function (item) {
+                    item.classList.remove("active");
+                    if (item.dataset.page === currentPage) {
+                        item.classList.add("active");
+                    }
+
+                });
+
+        });
+    </script>
+</body>
+
+</html>
